@@ -15,14 +15,14 @@
 
 
 
-#lf <- file("out.log", open = "wt")
-#sink(lf ,type = "output")
-#sink(lf, type = "message")
+lf <- file("out.log", open = "wt")
+sink(lf ,type = "output")
+sink(lf, type = "message")
 #do not forget to uncomment last line in this file
 
+message("Logfile\n\nParSD\nTool to design and analyze particle size distributions\n")
+
 if(!require("tcltk")) install.packages("tcltk")
-
-
 
 #startup <- tkProgressBar(title = "progress bar", min = 0,max = 100, width = 700)
                     
@@ -50,6 +50,10 @@ menue=hintergrund
 
 #tcl("tk_setPalette","gray70")
 #tcl("tk_setPalette","background",hintergrund,"foreground",knoepfe)
+
+
+message("Detect OS.\n")
+
 
 #The code (the following 23 non-commented lines) to distinguish different operating systems is modified, but originally taken from the source:
 #Will (2015): 'Identifying the OS from R'. https://www.r-bloggers.com/2015/06/identifying-the-os-from-r/. Accessed 04 Dec 2020.
@@ -87,6 +91,8 @@ if (!is.null(sysinf)){
         }
 }
 
+
+
 manual <- function(man="Documentation.pdf") {    
     browseURL(paste("Docs",man,sep=pathsep))
 }
@@ -94,7 +100,11 @@ manual <- function(man="Documentation.pdf") {
 
 standardvalues <- function(stdmodel="") {
 
+message("BEGIN function to set standard values")
+message(" Standard values for ",stdmodel," model")
+
 if (stdmodel=="Andreasen") {
+
 vals <- varEntryDialog(vars=c('stdandn'), labels=c('Distribution modulus n(And):'), title="Standard values for the Andreasen model",prompt="The standard maximum particle size is calculated from\nthe chosen materials. You may choose a standard distribution\nmodulus. A literature value (0.53) is set if you leave the\nfield empty. Further and citation information can be found in\nthe Documentation.",preset=c(stdandn))
     if(!is.null(vals)) { 
     
@@ -204,7 +214,7 @@ vals <- varEntryDialog(vars=c('stdmkawadmin','stdmkawadgap','stdmkawanand','stdm
         
 }
 
-
+message("END function to set standard values\n")
 }#end standardvalues
 
 
@@ -615,5 +625,8 @@ options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle siz
 
 } #while win loop
 
+message("Closing.")
+
+sink()
 #sink()
-#sink()
+
