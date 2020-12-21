@@ -15,7 +15,7 @@
 
 
 
-lf <- file("out.log", open = "wt")
+lf <- file("parsd.log", open = "wt")
 sink(lf ,type = "output")
 sink(lf, type = "message")
 #do not forget to uncomment last line in this file
