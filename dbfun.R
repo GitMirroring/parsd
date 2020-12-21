@@ -798,7 +798,7 @@ matcpft <- vector(length=length(matdata$Diameter))
     
     sizemat <- data.frame(cbind(matdata$Diameter,matcpft))
    colnames(sizemat) <- c("Diameter","Percent")
-   print(sizemat)
+   #print(sizemat)
    
    sizeinput <- data.frame(cbind(dsizes,rep(NA, dnum)))
     colnames(sizeinput) <- c("Diameter","Percent")
@@ -1220,13 +1220,13 @@ id <- tk_select.list(choices=MatList2, preselect=NULL, multiple=FALSE, title="Se
 #HIER WEITER
    #merge dsizes and volmat
    
-   print("merge:")
+   #print("merge:")
    
    
    
    sizemat2 <- data.frame(cbind(db2data$Identifier,db2data[,id]))
    colnames(sizemat2) <- c("Diameter","Percent")
-   print(sizemat2)   
+   #print(sizemat2)   
    
    
    sizeCPFT <- vector(length=length(sizemat2$Diameter))
@@ -1237,7 +1237,7 @@ id <- tk_select.list(choices=MatList2, preselect=NULL, multiple=FALSE, title="Se
     
     sizemat <- data.frame(cbind(sizemat2$Diameter,sizeCPFT))
    colnames(sizemat) <- c("Diameter","Percent")
-   print(sizemat)
+   #print(sizemat)
    
    sizeinput <- data.frame(cbind(dsizes,rep(NA, dnum)))
     colnames(sizeinput) <- c("Diameter","Percent")
@@ -1253,7 +1253,7 @@ id <- tk_select.list(choices=MatList2, preselect=NULL, multiple=FALSE, title="Se
     
     matmerge <- matmerge[!duplicated(matmerge$Diameter), ]
     
-    print(matmerge)
+    #print(matmerge)
     
     #put first and last percent if necessary
     
@@ -1277,7 +1277,7 @@ id <- tk_select.list(choices=MatList2, preselect=NULL, multiple=FALSE, title="Se
       }
     }
     
-    print(matmerge)
+    #print(matmerge)
     
     
     #lineares fuellen
@@ -1306,14 +1306,14 @@ id <- tk_select.list(choices=MatList2, preselect=NULL, multiple=FALSE, title="Se
       
     }#end while i < length(matmerge$Diameter)
     
-    print(matmerge)
+    #print(matmerge)
     
     
     #next: kep only dsizes resp sizeinput
     #bei kumulativ okay, aber nicht bei RETENTION!!!
     matcrop <- matmerge[matmerge$Diameter %in% dsizes,]
     
-    print(matcrop)
+    #print(matcrop)
     
     
     #CPFT -> RETENTION
@@ -1326,7 +1326,7 @@ id <- tk_select.list(choices=MatList2, preselect=NULL, multiple=FALSE, title="Se
       VolMat[dnum] <- 0
     
     
-    print(VolMat)
+    #print(VolMat)
     #VolMat <- matcrop$Percent
    
    
@@ -1688,7 +1688,7 @@ matcpft <- vector(length=length(matdata$Diameter))
     
     sizemat <- data.frame(cbind(matdata$Diameter,matcpft))
    colnames(sizemat) <- c("Diameter","Percent")
-   print(sizemat)
+   #print(sizemat)
    
    
     
@@ -2022,7 +2022,7 @@ dbinfo <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpo
     
     #prepDB <- dbinfo[,MatDB[1],drop=F]
     
-    print (prepDB)
+    #print (prepDB)
     
     #if (length(MatDB > 1)) {
       for (m in seq(from=1, to=length(MatDB), by=1)) {
@@ -2030,7 +2030,7 @@ dbinfo <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpo
       }
     #}
     
-    print (prepDB)
+    #print (prepDB)
     
     colnames(prepDB) <- c("Identifier",MatDB)
 print(prepDB)
@@ -2201,14 +2201,14 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
      
     MatList <- colnames(dbmat)[2:length(colnames(dbmat))]
     
-    print(MatList)
+    #print(MatList)
     
     
 
     MatSel <- tk_select.list(choices=MatList, preselect=NULL, multiple=FALSE, title="Select material to edit:")
     if (MatSel == "") { break }
 
-    print(MatSel)
+   #print(MatSel)
     
     
     while (TRUE) {
@@ -2219,7 +2219,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
       MatSelection <- MatSel
     }
     
-    print(MatSelection)
+    #print(MatSelection)
     
     dbinfo <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype))
 
@@ -2230,13 +2230,13 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     dnum <- length(dbdata$Identifier)
     dsizes <- dbdata$Identifier
     
-    print ("noch ok")
+    #print ("noch ok")
     
-    print(MatSelection)
+    #print(MatSelection)
     
       VolMat <- dbdata[,MatSelection]
       
-      print ("danach")
+      #print ("danach")
     
       mathead <- c('Identifier','Name','Last modified','Origin/Supplier','Date supplied','Price per MT','True density','Date measured','Measurement method','Specific surface area','Date measured','Measurement method','d10','d25','d50','d75','d90','Date measured','Measurement method')
 
@@ -2261,7 +2261,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
         }
       }
 
-      print(matpre)
+      #print(matpre)
 
       windb <- tktoplevel(bg=hintergrund)
   tkwm.title(windb,"Edit material")
@@ -2398,7 +2398,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     matinfo <- varEntryDialog(vars=matvars, labels=matlabs, title="Edit material information",prompt="Adjust material information:",preset=matpre)
     if(is.null(matinfo)) { next } #cancel->back?
     
-    print("test")
+    #print("test")
     
     id <- as.character(matinfo[1])
     nam <- as.character(matinfo[2])
@@ -2468,7 +2468,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     
     #prepDB <- dbinfo[,MatDB[1],drop=F]
     
-    print (prepDB)
+    #print (prepDB)
     
     #if (length(MatDB > 1)) {
       for (m in seq(from=1, to=length(MatDB), by=1)) {
@@ -2476,7 +2476,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
       }
     #}
     
-    print (prepDB)
+    #print (prepDB)
     
     #colnames(prepDB) <- c("Identifier",MatDB)
 #print(prepDB)
@@ -3016,7 +3016,7 @@ print (d90new)
     
     #prepDB <- dbinfo[,MatDB[1],drop=F]
     
-    print (prepDB)
+    #print (prepDB)
     
     #if (length(MatDB > 1)) {
       for (m in seq(from=1, to=length(MatDB), by=1)) {
@@ -3024,7 +3024,7 @@ print (d90new)
       }
     #}
     
-    print (prepDB)
+    #print (prepDB)
     
     #colnames(prepDB) <- c("Identifier",MatDB)
 #print(prepDB)
@@ -3143,7 +3143,7 @@ matcpft <- vector(length=length(matdata$Diameter))
     
     sizemat <- data.frame(cbind(matdata$Diameter,matcpft))
    colnames(sizemat) <- c("Diameter","Percent")
-   print(sizemat)
+   #print(sizemat)
     
     
     
@@ -3162,18 +3162,18 @@ matcpft <- vector(length=length(matdata$Diameter))
     sizeinput <- data.frame(cbind(dsizes,rep(NA, dnum)))
     colnames(sizeinput) <- c("Diameter","Percent")
     
-    print("import")
-    print(matdata)
-    print(sizeinput)
+    #print("import")
+    #print(matdata)
+    #print(sizeinput)
     
     #matmerge <- merge(matdata,sizeinput,all=TRUE)
     matmerge <- merge(sizemat,sizeinput,all=TRUE)
     
-    print(matmerge)
+    #print(matmerge)
     
     matmerge <- matmerge[!duplicated(matmerge$Diameter), ]
     
-    print(matmerge)
+    #print(matmerge)
     
     #put first and last percent if necessary
     
@@ -3451,7 +3451,7 @@ print (d90new)
     
     #prepDB <- dbinfo[,MatDB[1],drop=F]
     
-    print (prepDB)
+    #print (prepDB)
     
     #if (length(MatDB > 1)) {
       for (m in seq(from=1, to=length(MatDB), by=1)) {
@@ -3459,7 +3459,7 @@ print (d90new)
       }
     #}
     
-    print (prepDB)
+    #print (prepDB)
     
     #colnames(prepDB) <- c("Identifier",MatDB)
 #print(prepDB)
