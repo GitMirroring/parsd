@@ -52,7 +52,7 @@ menue=hintergrund
 #tcl("tk_setPalette","background",hintergrund,"foreground",knoepfe)
 
 
-message("Detect OS.\n")
+
 
 
 #The code (the following 23 non-commented lines) to distinguish different operating systems is modified, but originally taken from the source:
@@ -90,7 +90,7 @@ if (!is.null(sysinf)){
         pathsep <- "/"
         }
 }
-
+message("Detect OS: ",os,"\n")
 
 
 manual <- function(man="Documentation.pdf") {    
@@ -616,7 +616,7 @@ message("BEGIN Main functions\n")
   
   tkdestroy(windb)
   
-  message(" END Open database (2) or recipe (3), quit (1)\nCALL main functions with (value): ",var2,"\n")
+  message(" END Open database (2) or recipe (3), quit (1)\n CALL main functions with (value): ",var2,"\n")
   
   if (var2 == 1) {
     appdb <- 1
@@ -633,7 +633,7 @@ message("BEGIN Main functions\n")
  
  } #while db vs recipe
  
- message("END main functions\n")
+ message("END Main functions\n")
 
  } #end else von var1 main calculation functions
  
@@ -654,7 +654,7 @@ message("BEGIN Main functions\n")
 
 } #while win loop
 
-message("Exit")
+message("Exit.")
 
 sink()
 #sink()
