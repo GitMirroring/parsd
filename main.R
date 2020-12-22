@@ -221,15 +221,21 @@ message("END function to set standard values\n")
 
 
 finddmax <- function() {
+message("BEGIN function to set overgraining")
+
     vals <- varEntryDialog(vars=c('over'), labels=c('Overgraining in %:'), title="Automatic maximum particle size determination",prompt="Allowed overgraining during automatic determination\n of d(max) from chosen raw materials (common values 5-15%)",preset=c(overgraining))
     if(!is.null(vals)) { 
     
      overgraining <<- as.numeric(vals[1])
      
     }
+    
+    message("END function to set overgraining\n")
 }
 
 setlimit <- function() {
+message("BEGIN function to set iteration limits")
+
     if (limdesign == Inf) {
       limdesignpre <- ""
     } else { limdesignpre <- limdesign }
@@ -247,23 +253,33 @@ setlimit <- function() {
      limparcalc <<- as.numeric(vals[2])
      if (is.na(limparcalc)) {limparcalc <<- Inf} 
     }
+    
+    message("END function to set iteration limits\n")
 }
   
 setaccuracy <- function() {
+message("BEGIN function to set accuracy")
+
     vals <- varEntryDialog(vars=c('precision'), labels=c('Accuracy as number of decimal digits:'), title="Setting fit quality parameter",prompt="Quality of fit increases if more decimal places have to be correct, but then also the calculation/fitting time increases",preset=c(accuracy))
     if(!is.null(vals)) { 
     
      accuracy <<- as.numeric(vals[1])
     }
+    
+    message("END function to set accuracy\n")
 }
 
 
 setgrainaccuracy <- function() {
+message("BEGIN function to set grain size accuracy")
+
     vals <- varEntryDialog(vars=c('grainprecision'), labels=c('Accuracy as number of significant digits (digits unequal to zero):'), title="Setting grain size value accuracy",prompt="The parameter is required for the fitting of a model to a batch.\nSignificant digits are digits unequal to zero. Examplarily,\ngrain size 3150.000 um has three sign. digits, grain sizes 1.000 um\nand 0.001 um both one sign. digit and grain size 31.500 um\nagain three significant digits.",preset=c(accsizes))
     if(!is.null(vals)) { 
     
      accsizes <<- as.numeric(vals[1])
     }
+    
+    message("END function to set grain size accuracy\n")
 }
 
 
@@ -301,6 +317,7 @@ source(file="parcalc.R")
 
 
 while (TRUE) {
+message("Main window/menu\n")
 
 VolModel <- NULL
 modelparam <- NULL
@@ -481,6 +498,8 @@ tkdestroy(win)
 
 if (var1 == 1) {
 
+message("Quit from Main window/menu. Save settings.\n")
+
 options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle size distributions","#Copyright (C) 2020 Jens Fruhstorfer","#","#This file is part of ParSD.","#","#ParSD is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.","#ParSD is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. ","#See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with ParSD. If not, see <http://www.gnu.org/licenses/>.","decpoint=tclVar('","csvtype=tclVar('","dunit=tclVar('","sbheight=tclVar(","ygap=tclVar(","overgraining=","accuracy=","accsizes=","limdesign=","limparcalc=","stdandn=","stddfdmin=","stddfn=","stdpsinmin=","stdpsinmax=","stdmpsidmin=","stdmpsinmin=","stdmpsinmax=","stdkawadgap=","stdkawanand=","stdkawanfur=","stdmkawadmin=","stdmkawadgap=","stdmkawanand=","stdmkawanfur="),c("","","","","","","","","",tclvalue(decpoint),tclvalue(csvtype),tclvalue(dunit),tclvalue(sbheight),tclvalue(ygap),overgraining,accuracy,accsizes,limdesign,limparcalc,stdandn,stddfdmin,stddfn,stdpsinmin,stdpsinmax ,stdmpsidmin,stdmpsinmin,stdmpsinmax,stdkawadgap,stdkawanand,stdkawanfur,stdmkawadmin,stdmkawadgap,stdmkawanand,stdmkawanfur),c("","","","","","","","","","')","')","')",")",")","","","","","","","","","","","","","","","","","","","","")))
     
     write.table(options,file="options.R",row.names=FALSE,col.names=FALSE,sep="",quote=FALSE)
@@ -493,12 +512,14 @@ options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle siz
 
  while (TRUE) {
  
+ 
+ 
  tkmessageBox(title ="New database", message="Choose in the next dialog the place where to save and the name of the new database. Save as CSV-file, please.", icon = "info", type = "ok")
  
  DBcreate = tclvalue(tcl("tk_getSaveFile"))
  
  
- 
+message("Create new database: ",DBcreate,"\n")
     
  
  #  if (!is.null(DBcreate)) { 
@@ -511,7 +532,7 @@ options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle siz
         
         #appdb <- createdb(dbfile=DBcreate, dnum=cntd)
         appdb <- createdb(dbfile=DBcreate)
-        
+        message("RETURN value of function to create database: ",appdb,"\n")
         #has to be updated?
         if (appdb == 0) { break } #quit
         if (appdb == 1) { break } #return to main menu
@@ -526,10 +547,10 @@ options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle siz
  
  } #while create database function
 
-
 } else if (var1 > 5) { #database exist functions 6 add; 7 edit; 8 remove
 
     dbfile <- tk_choose.files(caption="Select database", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))   
+    message("Open existent database: ",dbfile,"\n")
     if (length(dbfile) != 0) { 
     
     #der rest muss in einzelnen while-loops sein, damit addmaterial sich selbst aufrufen kann und bei deletematerial die MatList immer geupdated wird
@@ -554,10 +575,11 @@ options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle siz
       
 } else { #main calculation functions
 
+message("BEGIN Main functions\n")
 
  while (TRUE) {
  
- 
+ message(" BEGIN Open database or recipe\n")
   windb <- tktoplevel(bg=hintergrund)
   tkwm.title(windb,"Open database or recipe")
   
@@ -594,6 +616,8 @@ options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle siz
   
   tkdestroy(windb)
   
+  message(" END Open database (2) or recipe (3), quit (1)\nCALL main functions with (value): ",var2,"\n")
+  
   if (var2 == 1) {
     appdb <- 1
     break
@@ -601,16 +625,21 @@ options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle siz
   
   
   appdb <- openmat(fun=var1, rec=var2)
+  message(" RETURN value of chosen main function: ",appdb,"\n")
   
   if (appdb == 0) { break } #quit
   if (appdb == 1) { break } #return to main menu
   #else: sart loop again with open recipe/database
  
  } #while db vs recipe
+ 
+ message("END main functions\n")
 
  } #end else von var1 main calculation functions
  
  if (appdb == 0) {   
+ 
+ message("Quit from main functions. Save settings.\n")
  
  #options <- data.frame(cbind(c("decpoint=tclVar('","csvtype=tclVar('","dunit=tclVar('","sbheight=tclVar(","ygap=tclVar(","overgraining=","accuracy=","accsizes=","limdesign=","limparcalc=","stdandn=","stddfdmin=","stddfn=","stdpsinmin=","stdpsinmax=","stdmpsidmin=","stdmpsinmin=","stdmpsinmax=","stdkawadgap=","stdkawanand=","stdkawanfur=","stdmkawadmin=","stdmkawadgap=","stdmkawanand=","stdmkawanfur="),c(tclvalue(decpoint),tclvalue(csvtype),tclvalue(dunit),tclvalue(sbheight),tclvalue(ygap),overgraining,accuracy,accsizes,limdesign,limparcalc,stdandn,stddfdmin,stddfn,stdpsinmin,stdpsinmax ,stdmpsidmin,stdmpsinmin,stdmpsinmax,stdkawadgap,stdkawanand,stdkawanfur,stdmkawadmin,stdmkawadgap,stdmkawanand,stdmkawanfur),c("')","')","')",")",")","","","","","","","","","","","","","","","","","","","","")))
  
@@ -625,7 +654,7 @@ options <- data.frame(cbind(c("#ParSD","#Tool to design and analyze particle siz
 
 } #while win loop
 
-message("Closing.")
+message("Exit")
 
 sink()
 #sink()
