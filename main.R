@@ -532,6 +532,8 @@ message("Create new database: ",DBcreate,"\n")
         
         #appdb <- createdb(dbfile=DBcreate, dnum=cntd)
         appdb <- createdb(dbfile=DBcreate)
+        message("END create database function")
+        
         message("RETURN value of function to create database: ",appdb,"\n")
         #has to be updated?
         if (appdb == 0) { break } #quit
@@ -558,14 +560,17 @@ message("Create new database: ",DBcreate,"\n")
     if (var1 == 6) {
     
       addmaterial(dbfile)
+      message("END add material function\n")
     
     } else if (var1 == 7) {
       
         editmaterial(dbfile)
+        message("END edit material function\n")
       
       } else {
       
         deletematerial(dbfile)
+        message("END delete material function\n")
       
       }
 
@@ -579,7 +584,7 @@ message("BEGIN Main functions\n")
 
  while (TRUE) {
  
- message(" BEGIN Open database or recipe\n")
+ message("BEGIN Open database or recipe\n")
   windb <- tktoplevel(bg=hintergrund)
   tkwm.title(windb,"Open database or recipe")
   
@@ -616,7 +621,7 @@ message("BEGIN Main functions\n")
   
   tkdestroy(windb)
   
-  message(" END Open database (2) or recipe (3), quit (1)\n CALL main functions with (value): ",var2,"\n")
+  message("END Open database (2) or recipe (3), quit (1)\n CALL main functions with (value): ",var2,"\n")
   
   if (var2 == 1) {
     appdb <- 1
@@ -625,7 +630,7 @@ message("BEGIN Main functions\n")
   
   
   appdb <- openmat(fun=var1, rec=var2)
-  message(" RETURN value of chosen main function: ",appdb,"\n")
+  message("RETURN value of chosen main function: ",appdb,"\n")
   
   if (appdb == 0) { break } #quit
   if (appdb == 1) { break } #return to main menu

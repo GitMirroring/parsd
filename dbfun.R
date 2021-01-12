@@ -25,16 +25,21 @@ createdb <- function(dbfile) {
   
   while (TRUE) {
   
+  message("BEGIN create database function\n")
   
   sizedef <- tkmessageBox(title = "Definition of sieves or particle sizes", message="Would you like to import the particle sizes from a CSV-file? If not, you are asked to input them manually.", icon = "question", type = "yesno")
 
-    if (tclvalue(sizedef) == "yes") { 
+    if (tclvalue(sizedef) == "yes") {
+    
+    
       #get dnum and dsizes from file
       
       matfile <- tk_choose.files(caption="Select file with particle sizes", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))   
     if (length(matfile) == 0) { next }
    
     #requirements on file: column 'Diameter' 
+
+    message("  Import particle sizes from file:",matfile)
    
     matdata <- read.csv2(file=matfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype))
 
@@ -43,12 +48,12 @@ createdb <- function(dbfile) {
     dsizes <- matdata$Diameter
     dnum <- length(dsizes)
       
-    
+    message("  Number of component sizes:",dnum,"\n")
       
     } else { #end if sizedef import; start sizedef input
   
   
-  
+  message("  Input particle sizes")
   
   
   
@@ -66,7 +71,7 @@ createdb <- function(dbfile) {
    }
   
   
-  
+  message("  Number of component sizes:",dnum,"\n")
   
   
   
@@ -185,6 +190,8 @@ createdb <- function(dbfile) {
       
     } #for
     if(is.null(vals)) { return (2) } #if cancelled, back to dnum definition
+    
+    #message(" Input component sizes:",dsizes,"\n")
 
     } #end else sizedef input
     
@@ -192,6 +199,8 @@ createdb <- function(dbfile) {
     
     #add first material:
     while (TRUE) {
+    
+    message("  Add first material\n")
     
       windb <- tktoplevel(bg=hintergrund)
   tkwm.title(windb,"Add first material to new database")
@@ -256,6 +265,9 @@ createdb <- function(dbfile) {
   
   tkdestroy(windb)
   
+  message("  Chosen action (1 Main Menu, 2 Database selection, 3 Component sizes definition, 4 Input first material, 5 Import from CSV, 6 Import from database): ",var2)
+  message("  Chosen particle size distribution type (1 Retentin-Density, 2 passthrough-Density, 3 Passthrough-Sum, 4 Retention-Sum): ",typadd,"\n")
+  
   if (var2 < 4) {
     appdb <- var2
     break
@@ -264,6 +276,7 @@ createdb <- function(dbfile) {
    
     
   appdb <- addmatdb(dbfile, dnum, dsizes, typadd, var2)
+  message("END add first material funtion\n")
   
   if (appdb < 4) { break } 
   
@@ -295,7 +308,7 @@ addmatdb <- function(dbfile, dnum, dsizes, typadd, var2) {
 #typadd : 1 = Retention Density-curve; 2 = Passthrough Density-curve, 3 = Passthrough Sum-curve (CPFT); 4 = Retention sum-curve
 #var2 : 4 = input manually; 5 = import from csv
 
-
+message("BEGIN add first material function\n")
 
 #while (TRUE) { #braucht man hier nciht mehr; geht wenn dann eh immer zu vorigem dialog zurueck. und nachdem s geschafft ist, geht s zum hauptmenu.
 
@@ -329,6 +342,8 @@ if (var2==6) { #import from other db
 
 db2file <- tk_choose.files(caption="Select database from which to import material", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))   
     if (length(dbfile) == 0) { return(4) }
+    
+    message("  Import particle size data from other database: ",db2file)
 
 db2info <- read.csv2(file=db2file,header=TRUE,check.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype))
 
@@ -342,15 +357,8 @@ MatList2 <- colnames(db2info)[2:length(colnames(db2info))]
 
 id <- tk_select.list(choices=MatList2, preselect=NULL, multiple=FALSE, title="Select material to import:")
     if (id == "") { return(4) }
-    
-    
-       
-#HIER WEITER
-   #merge dsizes and volmat
    
-   #print("merge:")
-   
-   
+   message("  Import material: ",id)
    
    sizemat2 <- data.frame(cbind(db2data$Identifier,db2data[,id]))
    colnames(sizemat2) <- c("Diameter","Percent")
@@ -498,11 +506,12 @@ col2 <- c(test2[2:length(mathead)],format(round(VolMat, digits=accuracy), decima
 
 
 
-
 } else {#end import from other db; start input or import data separately
 
 
 if (var2 == 4) {#input manually
+
+message("  Input particle size data manually")
 
     VolMat <- vector(length=dnum)
     winnr <- ceiling(dnum/10)
@@ -752,12 +761,12 @@ if (var2 == 4) {#input manually
     
     
     
-    
-    
 } else { #end if input manually; start else import from csv
 
     matfile <- tk_choose.files(caption="Select material data file", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))   
     if (length(matfile) == 0) { return(4) }
+    
+    message("  Import particle size data from raw amterial file: ",matfile)
    
     #requirements on file: two columns 'Diameter' and 'Percent'; no NAs, words, ... only numbers 
    
@@ -890,6 +899,9 @@ matcpft <- vector(length=length(matdata$Diameter))
         VolMatMod[x] <- matcrop$Percent[x+1]-matcrop$Percent[x]
       }
       VolMatMod[dnum] <- 0 
+      
+      
+      
 
 }#end else import from csv
 
@@ -994,7 +1006,7 @@ newmatdb <- newmatdb[,2, drop=F]
 #save dataframe with new first line (=col.names)
 write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
 
-
+message("  New database created with first material.")
 
 
 
@@ -1007,10 +1019,12 @@ write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype),
 
     addmore <- tkmessageBox(title = "New database created", message="The new database was succesfully created and the first material added. Do you wish to add more materials to this database now?", icon = "info", type = "yesno")
 
+    message("  Add more materials to new database? Decision: ",addmore,"\n")
     if (tclvalue(addmore) == "yes") { 
       #call to other function
       
       addmaterial(dbfile)#theoretisch sollten dnum und dsizes aus datei entnommen werden koennen.. aber wann halt ist die frage
+      message("END add material function\n")
       
     } #else {
       #return (1) #back to main menu????
@@ -1078,6 +1092,8 @@ addmaterial <- function(dbfile) {
 
   while (TRUE) {
   
+  message("BEGIN add material function\n")
+  
     #break fuer back to main menu
     #next fuer add another material
   
@@ -1093,6 +1109,8 @@ addmaterial <- function(dbfile) {
   
     dnum <- length(dbdata$Identifier)
     dsizes <- dbdata$Identifier
+    
+    message("  Number of component sizes: ",dnum)
   
     #weiter ab zeile 133 dieser datei (dbfun.R)
     
@@ -1159,6 +1177,9 @@ addmaterial <- function(dbfile) {
   
   tkdestroy(windb)
   
+    message("  Chosen action (1 Main Menu, 2 Input material, 3 Import from CSV, 4 Import from database): ",var)
+  message("  Chosen particle size distribution type (1 Retentin-Density, 2 passthrough-Density, 3 Passthrough-Sum, 4 Retention-Sum): ",typadd,"\n")
+  
   if (var < 2) {
     #appdb <- var
     break
@@ -1201,6 +1222,8 @@ if (var==4) { #import from other db
 
 db2file <- tk_choose.files(caption="Select database from which to import material", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))   
     if (length(dbfile) == 0) { return(4) }
+    
+      message("  Import from database: ",db2file)
 
 db2info <- read.csv2(file=db2file,header=TRUE,check.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype))
 
@@ -1215,7 +1238,7 @@ MatList2 <- colnames(db2info)[2:length(colnames(db2info))]
 id <- tk_select.list(choices=MatList2, preselect=NULL, multiple=FALSE, title="Select material to import:")
     if (id == "") { next }
     
-    
+    message("  Import material: ",id)
        
 #HIER WEITER
    #merge dsizes and volmat
@@ -1370,7 +1393,6 @@ col2 <- c(test2[2:length(mathead)],format(round(VolMat, digits=accuracy), decima
 
 
 
-
 } else {#end import from other db; start input or import data separately
 
 
@@ -1381,6 +1403,8 @@ col2 <- c(test2[2:length(mathead)],format(round(VolMat, digits=accuracy), decima
 
 
 if (var == 2) {#input manually
+
+message("  Input particle size data manually")
 
     VolMat <- vector(length=dnum)
     winnr <- ceiling(dnum/10)
@@ -1636,14 +1660,12 @@ if (var == 2) {#input manually
     
     
     
-    
-    
-    
-    
 } else { #end if input manually; start else import from csv
 
     matfile <- tk_choose.files(caption="Select material data file", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))   
     if (length(matfile) == 0) { next }
+    
+     message("  Import particle size data from raw amterial file: ",matfile)
    
     #requirements on file: two columns 'Diameter' and 'Percent'; no NAs, words, ... only numbers 
    
@@ -1780,46 +1802,12 @@ matcpft <- vector(length=length(matdata$Diameter))
       }
       VolMatMod[dnum] <- 0 
 
+      
 }#end else import from csv
 
 
 
 
-
-
-#hier weiter mit umrechnungen, zu... retnetion on sole sieve/component (retention density curve), wie in database gespeichert
-    #umrechnung fuer cpft -> retention density schon in verify.R
-    
-    #typadd : 1 = Retention Density-curve; 2 = Passthrough Density-curve, 3 = Passthrough Sum-curve (CPFT); 4 = Retention sum-curve
-    
-    #VolMatMod <- vector(length=dnum)    
-#
-    #if (typadd == 1) {
-   # 
-    #  VolMatMod <- VolMat
-    #  
-    #} else if (typadd == 2) {
-    #
-    #  for(x in seq(from=1, to=dnum-1, by=1)) {
-    #    VolMatMod[x] <- VolMat[x+1]
-    #  }
-    #  VolMatMod[dnum] <- 0
-    #
- #   } else if (typadd == 3) {
-  #    
-   #   for(x in seq(from=1, to=dnum-1, by=1)) {
-    #    VolMatMod[x] <- VolMat[x+1]-VolMat[x]
-  #    }
-   #   VolMatMod[dnum] <- 0
-    #
-    #} else {
-    #
-     # for(x in seq(from=1, to=dnum-1, by=1)) {
-     #   VolMatMod[x] <- VolMat[x]-VolMat[x+1]
-     # }
-     # VolMatMod[dnum] <- 0
-    #  
-    #}
     
 
 
@@ -1933,10 +1921,10 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 
 #save dataframe with new first line (=col.names)
 write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",id,sep=""),MatList), quote=F)
-  
+  message("  Material added to database.")
   
   addmore <- tkmessageBox(title = "Material added", message="Material was added to the database. Do you wish to add more materials to this database now?", icon = "info", type = "yesno")
-
+ message("  Add more materials to new database? Decision: ",addmore,"\n")
     if (tclvalue(addmore) == "no") { 
       
       break
@@ -1959,6 +1947,8 @@ deletematerial <- function(dbfile) {
 
 while (TRUE) {
 
+ message("BEGIN delete material function\n")
+
 dbinfo <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype))
 
     #read mass% values separately
@@ -1976,6 +1966,8 @@ dbinfo <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpo
 
     MatSelection <- tk_select.list(choices=MatList, preselect=NULL, multiple=TRUE, title="Select materials to delete:")
     if (length(MatSelection) == 0) { break }
+    
+    message("  Number of selected materials to delete: ",length(MatSelection))
 
     #print(MatSelection)
     
@@ -1999,12 +1991,15 @@ dbinfo <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpo
       
       delall <- tkmessageBox(title = "Delete database?", message="All materials marked for removal. This deletes the database. Do you want to delete all materials and the database?", icon = "info", type = "yesno")
 
+      message("  Delete database? Decision: ",delall)
+      
       if (tclvalue(delall) == "no") { 
       
         next
       
       } else {
         file.remove(dbfile)
+        message("  Database deleted.\n")
         break
       }
     
@@ -2033,10 +2028,10 @@ dbinfo <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpo
     #print (prepDB)
     
     colnames(prepDB) <- c("Identifier",MatDB)
-print(prepDB)
+#print(prepDB)
 
 prepDB <- prepDB[,colnames(prepDB)[2:length(colnames(prepDB))], drop=F]
-print(prepDB)
+#print(prepDB)
     
 
 #save dataframe with new first line (=col.names)
@@ -2049,9 +2044,10 @@ write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), n
 
 write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
 }
+message("  Materials were deleted from database.")
   
   delmore <- tkmessageBox(title = "Materials deleted", message="Selected materials were deleted from the database. Do you wish to delete more materials from this database now?", icon = "info", type = "yesno")
-
+message("  Delete more materials? Decision: ",delmore,"\n")
     if (tclvalue(delmore) == "no") { 
       
       break
@@ -2146,51 +2142,11 @@ write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), n
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#HIER WEITER - PRUEFEN WEGEN RETENTION UND LINEARISIERUNG
-
 editmaterial <- function(dbfile) {
 
 while (TRUE) {
+
+message("BEGIN edit material function")
 
 dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype))
 
@@ -2209,6 +2165,12 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     if (MatSel == "") { break }
 
    #print(MatSel)
+   
+   if (exists("id")) {
+       rm(id)
+    }
+    
+    
     
     
     while (TRUE) {
@@ -2218,6 +2180,8 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     } else {
       MatSelection <- MatSel
     }
+    
+    message("\n  Loading window for selected material ",MatSelection)
     
     #print(MatSelection)
     
@@ -2229,6 +2193,8 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     
     dnum <- length(dbdata$Identifier)
     dsizes <- dbdata$Identifier
+    
+   message("  Number of component sizes in database: ",dnum)
     
     #print ("noch ok")
     
@@ -2338,6 +2304,9 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
   
   tkdestroy(windb)
   
+  message("  Chosen action (1 Main menu, 2 Material selection, 3 Save as model, 4 Edit info, 5 View/edit particle size data, 6 Import particle size data): ",var)
+  message("  Chosen particle size data type (1 Retention-density, 2 Passthrough-density, 3 Passthrough-Sum, 4 Retention-Sum): ",typadd,"\n")
+  
   if (var < 3) {
     break
   } else if (var == 3) { #siehe in design-funktion -> cpft/retention-bla-bla-umrehcnugnen beachten!!!
@@ -2355,7 +2324,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
         VolMatMod[x] <- VolMatMod[x-1]+VolMat[x-1]
       }
       
-      
+
       
 
   modelinfo <- paste(MatSelection,"-model",sep="")
@@ -2368,6 +2337,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
         colnames(modeldf) <- c("Diameter",modelinfo)
         
         write.table(modeldf, file=FileMod, row.names=FALSE,col.names=TRUE,dec=tclvalue(decpoint),sep=tclvalue(csvtype)) 
+        
         }
   
   
@@ -2388,12 +2358,14 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     
   
   
-  
+  message("  Saved as model in file: ",FileMod)
   
   
   
 
   } else if (var == 4) {
+  
+  message("  Edit material info")
   
     matinfo <- varEntryDialog(vars=matvars, labels=matlabs, title="Edit material information",prompt="Adjust material information:",preset=matpre)
     if(is.null(matinfo)) { next } #cancel->back?
@@ -2429,6 +2401,8 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     
     if (length(MatList) == 1) {#database ueberschreiben; MatSelection updaten; next
     
+    message("  Database contains just one material")
+    
       col1 <- c(mathead[2:length(mathead)],format(dsizes, decimal.mark=tclvalue(decpoint), na.encode=F))
       col2 <- c(test2[2:length(mathead)],format(round(VolMat, digits=accuracy), decimal.mark=tclvalue(decpoint), na.encode=F))#materinfo
       
@@ -2448,7 +2422,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
     } else {#aus alter datenbank alten eintrag löschen; neuen hinzufuegen; MatSelection updaten; next (um material-info-dialog mit enuen eingaben aufzurufen)
     
     
-    #loeschen
+    message("  Database contains more than one material")
     
     MatDB <- NULL
     MatTF <- MatList %in% MatSelection
@@ -2490,15 +2464,15 @@ col2 <- c(test2[2:length(mathead)],format(round(VolMat, digits=accuracy), decima
       
 savematdb <- data.frame(cbind(prepDB,col2), row.names=1:length(col1))
 
-print(savematdb)
+#print(savematdb)
 
 colnames(savematdb) <- c("Identifier",MatDB,id)
 
-print(savematdb)
+#print(savematdb)
 
 savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop=F]
 
-print(savematdb)
+#print(savematdb)
 
     
     #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
@@ -2540,13 +2514,14 @@ write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype)
     
     }#end else MatList == 1
     
+    message("  Material info edited by updating database.")
+    
   } else if (var == 5) { #end var==4; beginn var=5 view edit particle sizes manually
   
   #umrechnen zu gewuenschten typ von retention density
   
   #dsizes
    #   VolMat #ist retention density 
-  
   
   
   
@@ -2598,7 +2573,6 @@ VolMatMod[1] <- 0
       VolMatMod <- 100-VolMatMod
 
 }
-  
   
   
   
@@ -2813,7 +2787,6 @@ VolMatMod[1] <- 0
     
     
     
-    
     #rest von umrechnung und speichern und so noch
     
     #hier weiter mit umrechnungen, zu... retnetion on sole sieve/component (retention density curve), wie in database gespeichert
@@ -2907,7 +2880,7 @@ d10new <<- d10old
 if (!all(!is.na(c(d10old,d25old,d50old,d75old,d90old)))) { # !is.na=mit wert; !all()=nicht alle mit wert
 
 updateD <- tkmessageBox(title = "Update d(CPFT)", message=paste("Within the saved values of d10, d25, d50, d75 and d90, at least one contains no number.\n\nWould you like to update the saved values to the values calculable from the particle size distribution?\n\nThe calculable d10, d25, d50, d75 and d90 values are in ",tclvalue(dunit),": ",round(d10, digits=accuracy),", ",round(d25, digits=accuracy),", ",round(d50, digits=accuracy),", ",round(d75, digits=accuracy)," and ",round(d90, digits=accuracy), ".",sep=""), icon = "question", type = "yesno")
-
+message("  Update d(CPFT)? Decision: ",updateD)
     if (tclvalue(updateD) == "yes") { 
       #call to other function
       
@@ -2922,7 +2895,7 @@ updateD <- tkmessageBox(title = "Update d(CPFT)", message=paste("Within the save
 } else if (round(d10, digits=accuracy) != d10old || round(d25, digits=accuracy) != d25old || round(d50, digits=accuracy) != d50old || round(d75, digits=accuracy) != d75old || round(d90, digits=accuracy) != d90old) {
 
 updateD <- tkmessageBox(title = "Update d(CPFT)", message=paste("The d10, d25, d50, d75 and d90 values calculable from the particle size distribution are in ",tclvalue(dunit),": ",round(d10, digits=accuracy),", ",round(d25, digits=accuracy),", ",round(d50, digits=accuracy),", ",round(d75, digits=accuracy)," and ",round(d90, digits=accuracy), ".\n\nIn this sequence, the values saved in the material information are in ",tclvalue(dunit),": ", d10old,", ",d25old,", ",d50old,", ",d75old," and ",d90old,".\n\nWould you like to update the saved values to the calculable values?",sep=""), icon = "question", type = "yesno")
-
+message("  Update d(CPFT)? Decision: ",updateD)
     if (tclvalue(updateD) == "yes") { 
       #call to other function
       
@@ -2936,15 +2909,14 @@ updateD <- tkmessageBox(title = "Update d(CPFT)", message=paste("The d10, d25, d
 
 }
 
-print (d10new)
-print (d25new)
-print (d50new)
-print (d75new)
-print (d90new)
+#print (d10new)
+#print (d25new)
+#print (d50new)
+#print (d75new)
+#print (d90new)
 
 
 
-#HIER WEITER
 #muss noch gespeichert werden (mit dXXnew werten)
 
 
@@ -2977,6 +2949,8 @@ print (d90new)
     
     if (length(MatList) == 1) {#database ueberschreiben; MatSelection updaten; next
     
+    message("  Database contains only one material.")
+    
       col1 <- c(mathead[2:length(mathead)],format(dsizes, decimal.mark=tclvalue(decpoint), na.encode=F))
       col2 <- c(test2[2:length(mathead)],format(round(VolMatModNew, digits=accuracy), decimal.mark=tclvalue(decpoint), na.encode=F))#materinfo
       
@@ -2995,8 +2969,7 @@ print (d90new)
     
     } else {#aus alter datenbank alten eintrag löschen; neuen hinzufuegen; MatSelection updaten; next (um material-info-dialog mit enuen eingaben aufzurufen)
     
-    
-    #loeschen
+    message("  Database contains more than one material.")
     
     MatDB <- NULL
     MatTF <- MatList %in% MatSelection
@@ -3038,15 +3011,15 @@ col2 <- c(test2[2:length(mathead)],format(round(VolMatModNew, digits=accuracy), 
       
 savematdb <- data.frame(cbind(prepDB,col2), row.names=1:length(col1))
 
-print(savematdb)
+#print(savematdb)
 
 colnames(savematdb) <- c("Identifier",MatDB,id)
 
-print(savematdb)
+#print(savematdb)
 
 savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop=F]
 
-print(savematdb)
+#print(savematdb)
 
     
     #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
@@ -3089,7 +3062,7 @@ write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype)
     }#end else MatList == 1
 
   
-  
+  message("  Material particle size data edited by updating database.")
   
   
   
@@ -3098,10 +3071,12 @@ write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype)
   } else { #end var ==5; beginn var ==6 import particle sizes
   
   
-  #HIER WEITER
+ 
   
   matfile <- tk_choose.files(caption="Select material data file", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))   
     if (length(matfile) == 0) { next }
+    
+    message("  Import particle size data from raw material file ",matfile)
    
     #requirements on file: two columns 'Diameter' and 'Percent'; no NAs, words, ... only numbers 
    
@@ -3244,48 +3219,10 @@ matcpft <- vector(length=length(matdata$Diameter))
       for(x in seq(from=1, to=dnum-1, by=1)) {
         VolMatModNew[x] <- matcrop$Percent[x+1]-matcrop$Percent[x]
       }
-      VolMatMod[dnum] <- 0 
+      VolMatModNew[dnum] <- 0 
     
     
     
-    
-    
-    
-    
-    
-    
-  
-  
-  
-  
- # VolMatModNew <- vector(length=dnum)    
-#
-#    if (typadd == 1) {
-#    
-#      VolMatModNew <- VolMatModRev
-#      
-#    } else if (typadd == 2) {
-#    
-#      for(x in seq(from=1, to=dnum-1, by=1)) {
-#        VolMatModNew[x] <- VolMatModRev[x+1]
-#      }
-#      VolMatModNew[dnum] <- 0
-#    
-#    } else if (typadd == 3) {
-#      
-#      for(x in seq(from=1, to=dnum-1, by=1)) {
-#        VolMatModNew[x] <- VolMatModRev[x+1]-VolMatModRev[x]
-#      }
-#      VolMatModNew[dnum] <- 0
-#    
-#    } else {
-#    
-#    for(x in seq(from=1, to=dnum-1, by=1)) {
-#        VolMatModNew[x] <- VolMatModRev[x]-VolMatModRev[x+1]
-#      }
-#      VolMatModNew[dnum] <- 0
-#      
-#    }
     
 
 
@@ -3342,7 +3279,7 @@ d10new <<- d10old
 if (!all(!is.na(c(d10old,d25old,d50old,d75old,d90old)))) { # !is.na=mit wert; !all()=nicht alle mit wert
 
 updateD <- tkmessageBox(title = "Update d(CPFT)", message=paste("Within the saved values of d10, d25, d50, d75 and d90, at least one contains no number.\n\nWould you like to update the saved values to the values calculable from the particle size distribution?\n\nThe calculable d10, d25, d50, d75 and d90 values are in ",tclvalue(dunit),": ",round(d10, digits=accuracy),", ",round(d25, digits=accuracy),", ",round(d50, digits=accuracy),", ",round(d75, digits=accuracy)," and ",round(d90, digits=accuracy), ".",sep=""), icon = "question", type = "yesno")
-
+message("  Update d(CPFT)? Decision: ",updateD)
     if (tclvalue(updateD) == "yes") { 
       #call to other function
       
@@ -3357,7 +3294,7 @@ updateD <- tkmessageBox(title = "Update d(CPFT)", message=paste("Within the save
 } else if (round(d10, digits=accuracy) != d10old || round(d25, digits=accuracy) != d25old || round(d50, digits=accuracy) != d50old || round(d75, digits=accuracy) != d75old || round(d90, digits=accuracy) != d90old) {
 
 updateD <- tkmessageBox(title = "Update d(CPFT)", message=paste("The d10, d25, d50, d75 and d90 values calculable from the particle size distribution are in ",tclvalue(dunit),": ",round(d10, digits=accuracy),", ",round(d25, digits=accuracy),", ",round(d50, digits=accuracy),", ",round(d75, digits=accuracy)," and ",round(d90, digits=accuracy), ".\n\nIn this sequence, the values saved in the material information are in ",tclvalue(dunit),": ", d10old,", ",d25old,", ",d50old,", ",d75old," and ",d90old,".\n\nWould you like to update the saved values to the calculable values?",sep=""), icon = "question", type = "yesno")
-
+message("  Update d(CPFT)? Decision: ",updateD)
     if (tclvalue(updateD) == "yes") { 
       #call to other function
       
@@ -3371,15 +3308,15 @@ updateD <- tkmessageBox(title = "Update d(CPFT)", message=paste("The d10, d25, d
 
 }
 
-print (d10new)
-print (d25new)
-print (d50new)
-print (d75new)
-print (d90new)
 
 
+#print (d10new)
+#print (d25new)
+#print (d50new)
+#print (d75new)
+#print (d90new)
 
-#HIER WEITER
+
 #muss noch gespeichert werden (mit dXXnew werten)
 
 
@@ -3411,6 +3348,7 @@ print (d90new)
     #abfrage, ob database 1 oder mehr amterialien hatte..?
     
     if (length(MatList) == 1) {#database ueberschreiben; MatSelection updaten; next
+    message("  Database contains one material.")
     
       col1 <- c(mathead[2:length(mathead)],format(dsizes, decimal.mark=tclvalue(decpoint), na.encode=F))
       col2 <- c(test2[2:length(mathead)],format(round(VolMatModNew, digits=accuracy), decimal.mark=tclvalue(decpoint), na.encode=F))#materinfo
@@ -3420,18 +3358,11 @@ print (d90new)
 
       write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
       
-      #print(test2[1])
-      
-      #MatSelection <<- test2[1] #oder id
-      
-      #print(MatSelection)
-      
-      #next #notwendig?!? wo kommt das if/else sonst raus - vielleciht am ende von while?
+      message("  Material edited by updating database.")
     
     } else {#aus alter datenbank alten eintrag löschen; neuen hinzufuegen; MatSelection updaten; next (um material-info-dialog mit enuen eingaben aufzurufen)
     
-    
-    #loeschen
+    message("  Database contains more than one material.")
     
     MatDB <- NULL
     MatTF <- MatList %in% MatSelection
@@ -3473,15 +3404,15 @@ col2 <- c(test2[2:length(mathead)],format(round(VolMatModNew, digits=accuracy), 
       
 savematdb <- data.frame(cbind(prepDB,col2), row.names=1:length(col1))
 
-print(savematdb)
+#print(savematdb)
 
 colnames(savematdb) <- c("Identifier",MatDB,id)
 
-print(savematdb)
+#print(savematdb)
 
 savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop=F]
 
-print(savematdb)
+#print(savematdb)
 
     
     #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
@@ -3526,7 +3457,7 @@ write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype)
   
   
   
-  
+  message("  Material edited by updating database.")
   
   
   
