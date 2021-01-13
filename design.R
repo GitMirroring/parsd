@@ -24,6 +24,8 @@ design <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2
   #return 2 for back to open recipe or database
   #return 3 for back to bounds
   #return 4 for back to model selection
+  
+  message("BEGIN design function\n")
 
   preparation <- cbind(preparation, VolModel)
   colnames(preparation)[22] <- "VolModel"
@@ -58,6 +60,8 @@ while (mcheck!=1) {
 
 
 if (run+runx > limdesign) {
+
+message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -108,6 +112,8 @@ if (length(MatSelection) == 20) {
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -166,6 +172,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error: ",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel(bg=hintergrund)
@@ -223,6 +232,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -274,6 +285,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -332,6 +346,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -383,6 +399,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -441,6 +460,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -492,6 +513,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -550,6 +574,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -601,6 +627,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -659,6 +688,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -710,6 +741,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -768,6 +802,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -819,6 +855,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -877,6 +916,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -928,6 +969,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -986,6 +1030,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1037,6 +1083,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1095,6 +1144,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1146,6 +1197,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1204,6 +1258,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1255,6 +1311,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1313,6 +1372,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1364,6 +1425,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1422,6 +1486,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1473,6 +1539,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1531,6 +1600,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1582,6 +1653,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1640,6 +1714,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1691,6 +1767,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1749,6 +1828,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1800,6 +1881,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1858,6 +1942,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -1908,6 +1994,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1965,6 +2054,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -2015,6 +2106,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -2069,6 +2163,8 @@ close(pbm)
 
   if (run+runx > limdesign) {
 
+  message("  Limit of iterations reached: ",limdesign,"\n")
+  
 close(pbm) 
   
   winmod <- tktoplevel()
@@ -2119,6 +2215,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -2174,6 +2273,8 @@ close(pbm)
  while (check!=1) {
 
   if (run+runx > limdesign) {
+  
+  message("  Limit of iterations reached: ",limdesign,"\n")
 
 close(pbm) 
   
@@ -2225,6 +2326,9 @@ close(pbm)
   }
   
   if (is.null(fit)) { #happens, if nls did not work
+  
+  message("  Optimization error:",paste(geterrmessage()))
+  
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -2334,7 +2438,11 @@ runx=runx+1
 close(pbm) 
 #}
 
+message("  Optimization finished after iteration number: ",run+runx-1)
+
 while (TRUE) {
+
+message("  Loading results window")
 
 d10 <- 0
 d25 <- 0
@@ -2449,6 +2557,8 @@ infom.but <- tkbutton(reswin, text='Model info', command=infom)
 
 replot <- function() {
 
+message("  Open/close plot")
+
 	if (is.null(dev.list())) {
 
         if (os=="linux") { X11(title="ParSD: Design batch") }
@@ -2520,9 +2630,11 @@ if (is.null(dbinfo2)) {
         }	
          
          write.table(matdb, file=FileRec, row.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="") 
+         
+         
 
         } #else -> 2 files
-
+message("  Saved recipe: ",FileRec)
 }
 }
 
@@ -2544,6 +2656,8 @@ legend("bottomright", c("Model","Fit"), lty=c(1,2), inset=0.01)
 
 dev.off(length(dev.list())+1)
 
+message("  Saved plot: ",FilePlot)
+
 }
 
 }
@@ -2559,7 +2673,7 @@ batchdb <- data.frame(cbind(c(round(100*coef(fit), digits=accuracy),round(100*su
 	
 
 	 write.table(batchdb,file=FileBatch,row.names=c(MatSelection,"Batch:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c("Material;Vol%","Mass%","Density","SSA","Price per MT"),quote=FALSE)
-
+message("  Saved batch: ",FileBatch)
 }
 }
 
@@ -2573,7 +2687,7 @@ modeldb <- data.frame(cbind(c(tuning$Diameter,NA,modelvalue,NA,round(cor(tuning$
         
         
         write.table(modeldb,file=FileFit,row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model and fit;Diameter in",tclvalue(dunit)),"Q(Model) in %","Q(Fit) in %","Squared deviation"),quote=FALSE)
-
+message("  Saved fit: ",FileFit)
 }
 }
 
@@ -2702,6 +2816,8 @@ batchdb <- data.frame(cbind(c(round(100*coef(fit), digits=accuracy),round(100*su
         write.table(modeldb,file=paste(parent,"/",savename,"/",savename,"-model.csv",sep=""),row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model and fit;Diameter in",tclvalue(dunit)),"Q(Model) in %","Q(Fit) in %","Squared deviation"),quote=FALSE)
         } #!is.null savename
         } #!is.na
+        
+       message("  Results saved in folder: ",paste(parent,savename,sep=pathsep))
 }
 #saveres.but <- tkbutton(reswin, text='Save all', command=saveres)
 
@@ -2788,6 +2904,8 @@ tkwait.variable(done)
 don <- tclvalue(done)
 tkdestroy(reswin) 
 
+message("  Chosen action (0 Quit, 1 Main menu, 2 Material Selection, 3 Bounds selection, 4 Model selection, 5 Vol%-Finetuning, 6 wt%-Finetuning): ",don,"\n")
+
 if (don < 5) { 
 if ( !is.null(dev.list()) ) { 
 
@@ -2801,6 +2919,7 @@ volreset <- coef(fit) #round(coef(fit),digits=accuracy+2)
 volchange <- coef(fit) #round(coef(fit),digits=accuracy+2)
 
 valres <- volumeft(volreset,volchange,masses,densities,ssa,prices,Den,Sssa,price,d10,d25,d50,d75,d90,tuning,CurveFit,sumerrsq,MatSelection,MatSelection1,MatSelection2,dbinfo,dbinfo2,xb,yb,lc,mag,errsq)
+message("END vol%-finetuning function, RETURN value: ",valres,"\n")
 
 } else if (don == 6) { 
  
@@ -2810,7 +2929,7 @@ volumes <- coef(fit)
 
 #valres <- 0 
 valres <- weightft(massreset,masschange,volumes,densities,ssa,prices,Den,Sssa,price,d10,d25,d50,d75,d90,tuning,CurveFit,sumerrsq,MatSelection,MatSelection1,MatSelection2,dbinfo,dbinfo2,xb,yb,lc,mag,errsq)
-
+message("END wt%-finetuning function, RETURN value: ",valres,"\n")
 } #else if (tclvalue(done) == 3) { 
 
 if (valres < 5) { return(valres) }

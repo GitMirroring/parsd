@@ -16,6 +16,8 @@
 
 paramsft <- function(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol,ModSelection,optd,optn,resetd,resetn,namd,namn,d10,d25,d50,d75,d90,Den,Sssa,price,sumerrsq) {
 
+message("BEGIN model parameter finetuning function\n")
+
 tuning <- preparation
 
 xb <- c(tuning$Diameter[1],tuning$Diameter[length(tuning$Diameter)])

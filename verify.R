@@ -39,6 +39,8 @@ modelver <- function(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo
   }
   
    while (TRUE) {
+   
+   message("BEGIN verify-model function\n")
   
   winmod <- tktoplevel(bg=hintergrund)
   tkwm.title(winmod,"Choose model for verification")
@@ -89,6 +91,8 @@ modelver <- function(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo
   var <- tclvalue(cm)
   
   tkdestroy(winmod)
+  
+  message("  Choose model (1 Main menu, 2 Material selection, 3 Batch, 4 Andreasen model, 5 Dinger/Funk model, 6 Psi model, 7 Kawamura model, 8 Modified Psi model, 9 Modified Kawamura model, 10 Free model): ",var)
   
   if (var < 4) { return(var) } 
   
@@ -465,6 +469,7 @@ VolModel <<- vector(length=length(preparation$Diameter))
   
     #there should be asked if a model can be opened from file
     FreeMod <- tkmessageBox(title = "Load Other/free model", message="Do you have the model saved?", icon = "question", type = "yesno")
+message("  Free model saved? ",FreeMod)
 
     if (tclvalue(FreeMod) == "yes") {
     
@@ -472,6 +477,7 @@ VolModel <<- vector(length=length(preparation$Diameter))
     
 
       if (length(FileMod) == 0) { next } #back to model selection if cancelled
+      message("  Model saved: ",FileMod)
       
         modeldf <- read.csv2(file=FileMod,header=TRUE,check.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype))
         
@@ -499,6 +505,8 @@ VolModel <<- vector(length=length(preparation$Diameter))
     modelinfo <- vector(length=1)
     modelinfo[1] <- as.character(vals[1])
     modelsummary <- paste(modelinfo[1])
+    
+    message("  New model: ",modelinfo[1])
     
     modelparam <- modelinfo
     modelvalue <- vector(length=1)
@@ -620,6 +628,8 @@ VolModel <<- vector(length=length(preparation$Diameter))
     
       FreeMod <- tkmessageBox(title =paste("Save",modelinfo[1]), message="Do you want to save the model? If yes, save as *.csv-file, please.", icon = "question", type = "yesno")
 
+      message("  Save model? ",FreeMod)
+      
       if (tclvalue(FreeMod) == "yes") {
       
         FileMod = tclvalue(tcl("tk_getSaveFile"))
@@ -629,6 +639,7 @@ VolModel <<- vector(length=length(preparation$Diameter))
         colnames(modeldf) <- c("Diameter",modelinfo[1])
         
         write.table(modeldf, file=FileMod, row.names=FALSE,col.names=TRUE,dec=tclvalue(decpoint),sep=tclvalue(csvtype)) 
+        message("  Save model: ",FileMod)
         }
     
       } #if save
@@ -651,7 +662,10 @@ VolModel <<- vector(length=length(preparation$Diameter))
   
   } #else choose free model
   
+  message("  Model fully defined.\n")
+  
   valmod <- verify(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol)
+  message("END verify function, RETURN value: ",valmod,"\n")
   
   #return 0 for quit ParSD
   #return 1 for back to main menu
@@ -684,6 +698,8 @@ verify <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2
   #return 2 for back to open recipe or database
   #return 3 for back to bounds
   #return 4 for back to model selection
+  
+  message("BEGIN verify function\n")
 
   preparation <- cbind(preparation, VolModel)
   colnames(preparation)[22] <- "VolModel"
@@ -761,6 +777,8 @@ lc <- "x"
 mag=1.2
 
 while (TRUE) {
+
+message("  Loading results window")
 
 #show results and decide for finetuning 
 reswin <- tktoplevel()
@@ -877,30 +895,30 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #save dataframe with new first line (=col.names)
 write.table(savematdb,file=dbsave, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",id,sep=""),dbsaveMatList), quote=F)
 
-
+message("  Saved material as raw material in database: ",dbsave)
 
 #}#von save-file-dialog
 }#if dbsave != 0
 }
 savemat.but <- tkbutton(reswin, text='Material database/recipe', command=savemat)
 
-saverecxxx <- function() {#nur hier fuer zusammenshcnippseln der savemat funktion
-
-        matdb <- data.frame(dbinfo$Identifier)
-
-        colnames(matdb) <- "Identifier"
-
-        for (i in seq(from=1, to=length(MatSelection), by=1)) {
-
-            matdb <- cbind(matdb,dbinfo[,MatSelection[i]])
-
-           colnames(matdb)[i+1] <- MatSelection[i]
-
-        }	 
-
-        write.table(matdb, file=FileRec, row.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="") 
-        
-}
+#saverecxxx <- function() {#nur hier fuer zusammenshcnippseln der savemat funktion
+#
+#        matdb <- data.frame(dbinfo$Identifier)
+#
+#        colnames(matdb) <- "Identifier"
+#
+#        for (i in seq(from=1, to=length(MatSelection), by=1)) {
+#
+#            matdb <- cbind(matdb,dbinfo[,MatSelection[i]])
+#
+#           colnames(matdb)[i+1] <- MatSelection[i]
+#
+#        }	 
+#
+#        write.table(matdb, file=FileRec, row.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="") 
+#        
+#}
 
 
 
@@ -982,7 +1000,7 @@ newmatdb <- newmatdb[,2, drop=F]
 #save dataframe with new first line (=col.names)
 write.table(newmatdb,file=FileNewMat, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
 
-
+message("  Saved material as raw material in new material file: ",FileNewMat)
 
 }
 }
@@ -1015,6 +1033,8 @@ savenewmat.but <- tkbutton(reswin, text='New material file', command=savenewmat)
 
 modplot <- function() {
 
+message("  Plot adjustment")
+
 ap <- varEntryDialog(vars=c('xb1', 'xb2', 'yb1', 'yb2', 'lc', 'mag'), labels=c('Lower limit of x-axis:', 'Upper limit of x-axis:', 'Lower limit of y-axis:', 'Upper limit of y-axis:', 'Logarithmic axis? (type x, y, xy, or leave empty):', 'Magnification of axis-labels etc.:'), title='Adjust plot',prompt='Adjust plot properties:',preset=c(xb[1],xb[2],yb[1],yb[2],lc,mag))
 
  
@@ -1037,6 +1057,8 @@ modplot.but <- tkbutton(reswin, text='Adjust plot', bg=knoepfe, command=modplot)
 
 
 replot <- function(renew="no") {
+
+message("  Open/Close/Refresh plot")
 
 	if (is.null(dev.list())) {
 
@@ -1131,6 +1153,7 @@ if (is.null(dbinfo2)) {
 
         } #else -> 2 files
 
+       message("  Saved recipe: ",FileRec)
 }
 }
 
@@ -1151,7 +1174,7 @@ lines(x=tuning$Diameter,y=CurveFit,lty=2)
 legend("bottomright", c("Model","Batch"), lty=c(1,2), inset=0.01)
 
 dev.off(length(dev.list())+1)
-
+message("  Saved plot: ",FilePlot)
 }
 
 }
@@ -1167,7 +1190,7 @@ batchdb <- data.frame(cbind(c(round(100*boundsVol, digits=accuracy),round(100*su
 	
 
 	 write.table(batchdb,file=FileBatch,row.names=c(MatSelection,"Batch:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c("Material;Vol%","Mass%","Density","SSA","Price per MT"),quote=FALSE)
-
+message("  Saved batch: ",FileBatch)
 }
 }
 
@@ -1181,7 +1204,7 @@ modeldb <- data.frame(cbind(c(tuning$Diameter,NA,modelvalue,NA,round(cor(tuning$
         
         
         write.table(modeldb,file=FileFit,row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model and batch;Diameter in",tclvalue(dunit)),"Q(Model) in %","Q(Batch) in %","Squared deviation"),quote=FALSE)
-
+message("  Saved fit: ",FileFit)
 }
 }
 
@@ -1310,6 +1333,8 @@ batchdb <- data.frame(cbind(c(round(100*boundsVol, digits=accuracy),round(100*su
         write.table(modeldb,file=paste(parent,"/",savename,"/",savename,"-model.csv",sep=""),row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model and batch;Diameter in",tclvalue(dunit)),"Q(Model) in %","Q(Batch) in %","Squared deviation"),quote=FALSE)
         } #!is.null savename
         } #!is.na
+        
+        message("  Results saved in folder: ",paste(parent,savename,sep=pathsep))
 }
 #saveres.but <- tkbutton(reswin, text='Save all', command=saveres)
 
@@ -1498,6 +1523,8 @@ tkwait.variable(done)
 
 don <- tclvalue(done)
 tkdestroy(reswin) 
+
+message("  Chosen action (0 Quit, 1 Main menu, 2 Material Selection, 3 Batch definition, 4 Model selection, 5 Apply window options): ",don,"\n")
 
 if (don < 5) { 
 if ( !is.null(dev.list()) ) { 

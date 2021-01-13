@@ -36,11 +36,12 @@ modelcalc <- function(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinf
     }
   }
   
-  #HIER WEITER
-  
+   
   nacount <<- 0
   
    while (TRUE) {
+   
+   message("BEGIN calculate-model-parameters-model function\n")
   
   winmod <- tktoplevel(bg=hintergrund)
   tkwm.title(winmod,"Choose model for paramter determination")
@@ -93,7 +94,7 @@ modelcalc <- function(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinf
   tkdestroy(winmod)
   
   #VolModel <<- vector(length=length(preparation$Diameter)) #BRAUCHE iCH DAS?!?!?!?
-
+message("  Choose model (1 Main menu, 2 Material selection, 3 Batch, 4 Andreasen model, 5 Dinger/Funk model, 6 Psi model, 7 Kawamura model, 8 Modified Psi model, 9 Modified Kawamura model): ",var)
   
   if (var < 4) { return(var) 
   } else if (var==4) { 
@@ -485,16 +486,18 @@ modelcalc <- function(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinf
   
   } #else (if) Mod Kawamura model
   
-  
+ 
   
   if (all(boundsNl==boundsNu) && all(boundsLMod==boundsUMod)) {
 tkmessageBox(title = "Definition error", message="All specified lower and upper bounds are equal, giving a fully defined model and nothing to optimize or fit. You may choose other bounds or one of the other application functions: 'Verify a batch' or 'Design a batch'.", icon = "error", type = "ok")
+ message("  All specified lower and upper model parameter bounds are equal.\n")
 next
 }
   
-  
+   message("  Model parameter bounds specified.\n")
   
   valmod <- calcparams(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol,ModSelection,boundsLMod,boundsUMod,boundsNl,boundsNu)
+  message("END calculate model parameters function, RETURN value: ",valmod,"\n")
   
   #return 0 for quit ParSD
   #return 1 for back to main menu
@@ -547,13 +550,13 @@ if (valmod < 4) { return(valmod) }
 
 calcparams <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol,ModSelection,boundsLMod,boundsUMod,boundsNl,boundsNu) {
 
-#print("ok2")
-
 #return 0 for quit ParSD
   #return 1 for back to main menu
   #return 2 for back to open recipe or database
   #return 3 for back to bounds
   #return 4 for back to model selection
+  
+  message("BEGIN calculate model parameters function\n")
   
   #batch berechnen:
   d10 <- 0
@@ -645,10 +648,11 @@ dmaxu <<- boundsUMod
 dmaxmin <<- boundsLMod
 
 
-
 while (TRUE) {
 
 if (run > limparcalc) {
+
+message("  Limit of iterations reached: ",limparcalc,"\n")
 
 close(pbm) 
   
@@ -692,6 +696,8 @@ step <- 1
 
 if (signif(dmaxl, digits=accsizes+1) == signif(dmaxu, digits=accsizes+1)) {
 
+message("  Particle size iterations finished after iteration number: ",run)
+
 dmax <- dmaxmin
 
 modelsub <- subset(preparation, preparation$Diameter <= dmax)
@@ -714,6 +720,9 @@ fit <- NULL
 }
 
 if (is.null(fit)) { #happens, if nls did not work
+
+message("  Optimization error. Last error message: ",paste(geterrmessage()))
+
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -858,6 +867,8 @@ setTkProgressBar(pbm, 0, label=paste("Iteration step of particle size calculatio
          #dann kein verlgeichswert vorhanden -> abbruch und neue bounds oder neues modell fordern
          close(pbm)
          
+         message("  Optimization errors for all particle size steps. Last error message: ",paste(geterrmessage()))
+         
          winmod <- tktoplevel()
   tkwm.title(winmod,"Optimization error")
   tkraise(winmod)
@@ -916,6 +927,8 @@ setTkProgressBar(pbm, 0, label=paste("Iteration step of particle size calculatio
 
 close(pbm) 
 
+message("  Optimization finished after iteration number: ",run)
+
 #for calling a results-function together with ModSelection:
 optd <- dmax
 optn <- coef(fit)
@@ -955,6 +968,8 @@ dmaxmin <<- boundsLMod[2] #davor dmaxmin
 while (TRUE) {
 
 if (run > limparcalc) {
+
+message("  Limit of iterations reached: ",limparcalc,"\n")
 
 close(pbm) 
   
@@ -1002,6 +1017,8 @@ step <- 1
 
 if (signif(dmaxl, digits=accsizes+1) == signif(dmaxu, digits=accsizes+1) && signif(dminl, digits=accsizes+1) == signif(dminu, digits=accsizes+1)) {
 
+message("  Particle size iterations finished after iteration number: ",run)
+
 #print("Start IF-part")
 #print(" ")
 
@@ -1032,6 +1049,9 @@ fit <- NULL
 }
 
 if (is.null(fit)) { #happens, if nls did not work
+
+message("  Optimization error. Last error message: ",paste(geterrmessage()))
+
   close(pbm)
          
          winmod <- tktoplevel()
@@ -1199,6 +1219,8 @@ setTkProgressBar(pbm, 0, label=paste("Iteration step of particle size calculatio
          #dann kein verlgeichswert vorhanden -> abbruch und neue bounds oder neues modell fordern
          close(pbm)
          
+         message("  Optimization errors for all particle size steps. Last error message: ",paste(geterrmessage()))
+         
          winmod <- tktoplevel()
   tkwm.title(winmod,"Optimization error")
   tkraise(winmod)
@@ -1361,6 +1383,8 @@ setTkProgressBar(pbm, 0, label=paste("Iteration step of particle size calculatio
 
 close(pbm) 
 
+message("  Optimization finished after iteration number: ",run)
+
 #for calling a results-function together with ModSelection:
 optd <- c(dmin, dmax)
 optn <- coef(fit)
@@ -1408,6 +1432,8 @@ while (TRUE) {
 
 if (run > limparcalc) {
 
+message("  Limit of iterations reached: ",limparcalc,"\n")
+
 close(pbm) 
   
   winmod <- tktoplevel()
@@ -1449,6 +1475,8 @@ step <- 1
 
 if (signif(dmaxl, digits=accsizes+1) == signif(dmaxu, digits=accsizes+1)) {
 
+message("  Particle size iterations finished after iteration number: ",run)
+
 dmax <- dmaxmin
 
 modelsub <- subset(preparation, preparation$Diameter <= dmax)
@@ -1484,6 +1512,9 @@ fit <- NULL
 }}
 
 if (is.null(fit)) { #happens, if nls did not work
+
+message("  Optimization error. Last error message: ",paste(geterrmessage()))
+
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -1636,7 +1667,7 @@ if (sum(is.na(sumerrsq)) == 4) {
 
          close(pbm)
 
-         
+         message("  Optimization errors for all particle size steps. Last error message: ",paste(geterrmessage()))
 
          winmod <- tktoplevel()
 
@@ -1722,9 +1753,11 @@ setTkProgressBar(pbm, 0, label=paste("Iteration step of particle size calculatio
 
 
 
-}#end while loop Andreasen
+}#end while loop 
 
 close(pbm) 
+
+message("  Optimization finished after iteration number: ",run)
 
 #for calling a results-function together with ModSelection:
 optd <- dmax
@@ -1773,6 +1806,8 @@ while (TRUE) {
 
 if (run > limparcalc) {
 
+message("  Limit of iterations reached: ",limparcalc,"\n")
+
 close(pbm) 
   
   winmod <- tktoplevel()
@@ -1819,6 +1854,8 @@ step <- 1
 
 if (signif(dmaxl, digits=accsizes+1) == signif(dmaxu, digits=accsizes+1) && signif(dminl, digits=accsizes+1) == signif(dminu, digits=accsizes+1)) {
 
+message("  Particle size iterations finished after iteration number: ",run)
+
 #print("Start IF-part")
 #print(" ")
 
@@ -1858,6 +1895,9 @@ fit <- NULL
 }}
 
 if (is.null(fit)) { #happens, if nls did not work
+
+message("  Optimization error. Last error message: ",paste(geterrmessage()))
+
   close(pbm) 
   
   winmod <- tktoplevel()
@@ -2042,6 +2082,8 @@ setTkProgressBar(pbm, 0, label=paste("Iteration step of particle size calculatio
      if (sum(is.na(sumerrsq)) == 16) {
 
          #dann kein verlgeichswert vorhanden -> abbruch und neue bounds oder neues modell fordern
+         
+         message("  Optimization errors for all particle size steps. Last error message: ",paste(geterrmessage()))
 
          close(pbm)
 
@@ -2236,6 +2278,8 @@ setTkProgressBar(pbm, 0, label=paste("Iteration step of particle size calculatio
 
 close(pbm) 
 
+message("  Optimization finished after iteration number: ",run)
+
 #for calling a results-function together with ModSelection:
 optd <- c(dmin, dmax)
 optn <- coef(fit)
@@ -2280,6 +2324,8 @@ dmaxmin <<- boundsLMod[2] #davor dmaxmin
 while (TRUE) {
 
 if (run > limparcalc) {
+
+message("  Limit of iterations reached: ",limparcalc,"\n")
 
 close(pbm) 
   
@@ -2326,6 +2372,8 @@ close(pbm)
    #print(" ")
 
    if (signif(dmaxl, digits=accsizes+1) == signif(dmaxu, digits=accsizes+1) && signif(dgapl, digits=accsizes+1) == signif(dgapu, digits=accsizes+1)) {
+   
+   message("  Particle size iterations finished after iteration number: ",run)
 
       #print("Start IF-part")
       #print(" ")
@@ -2366,6 +2414,9 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                if(!is.null(fit)) { break }   
             }
             if(is.null(fit)) { 
+            
+            message("  Optimization error. Last error message: ",paste(geterrmessage()))
+            
             close(pbm) 
 
   
@@ -2441,6 +2492,9 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                if(!is.null(fit)) { break }   
             }
             if(is.null(fit)) { 
+            
+            message("  Optimization error. Last error message: ",paste(geterrmessage()))
+            
             close(pbm) 
 
   
@@ -2518,7 +2572,10 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                   if(!is.null(fit)) { break }   
                }
             }
-            if(is.null(fit)) {         
+            if(is.null(fit)) {  
+            
+            message("  Optimization error. Last error message: ",paste(geterrmessage()))
+            
                close(pbm) 
 
   
@@ -2604,6 +2661,8 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                #print(paste("Subrun",subrun,"with nand1",nand1,"and nand2",nand2))
 
                if (round(nand1, digits=accuracy+1) == round(nand2, digits=accuracy+1)) {
+               
+               #message("  Distribution modulus iterations finished after subrun: ",subrun)
 
                   nand <- nandmin
            
@@ -2625,6 +2684,9 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                      if(!is.null(fit)) { break }   
                   }
                   if(is.null(fit)) { 
+                  
+                  message("  Optimization error. Last error message: ",paste(geterrmessage()))
+                  
                   close(pbm) 
 
   
@@ -3069,6 +3131,8 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                #print(paste("Subrun",subrun,"with nand1",nand1,"and nand2",nand2))
 
                if (round(nand1, digits=accuracy+1) == round(nand2, digits=accuracy+1)) {
+               
+               #message("  Distribution modulus iterations finished after subrun: ",subrun)
 
                   nand <- nandmin
                   
@@ -3091,6 +3155,8 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                      if(!is.null(fit)) { break }   
                   }
                   if(is.null(fit)) { 
+                  
+                  message("  Optimization error. Last error message: ",paste(geterrmessage()))
                   
                     close(pbm) 
 
@@ -3407,6 +3473,8 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
          #dann kein verlgeichswert vorhanden -> abbruch und neue bounds oder neues modell fordern
          close(pbm)
          
+         message("  Optimization errors for all particle size steps. Last error message: ",paste(geterrmessage()))
+         
          winmod <- tktoplevel()
   tkwm.title(winmod,"Optimization error")
   tkraise(winmod)
@@ -3565,6 +3633,8 @@ dmaxmin <<- dmax[dmaxcount]
 
 close(pbm) 
 
+message("  Optimization finished after iteration number: ",run)
+
 #for calling a results-function together with ModSelection:
 optd <- c(dgap, dmax)
 optn <- c(nand, ndf)
@@ -3606,6 +3676,8 @@ while (TRUE) {
 
 if (run > limparcalc) {
 
+message("  Limit of iterations reached: ",limparcalc,"\n")
+
 close(pbm) 
   
   winmod <- tktoplevel()
@@ -3645,6 +3717,8 @@ step <- 1
 
 if (signif(dmaxl, digits=accsizes+1) == signif(dmaxu, digits=accsizes+1) && signif(dminl, digits=accsizes+1) == signif(dminu, digits=accsizes+1) && signif(dgapl, digits=accsizes+1) == signif(dgapu, digits=accsizes+1)) {
 
+message("  Particle size iterations finished after iteration number: ",run)
+
 #print("if dmaxl==dmaxu + dminl==dminu + dgapl==dgapu")
 
 dmin <- dminmin
@@ -3683,6 +3757,9 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                if(!is.null(fit)) { break }   
             }
             if(is.null(fit)) { 
+            
+            message("  Optimization error. Last error message: ",paste(geterrmessage()))
+            
             close(pbm) 
 
   
@@ -3758,6 +3835,9 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                if(!is.null(fit)) { break }   
             }
             if(is.null(fit)) { 
+            
+            message("  Optimization error. Last error message: ",paste(geterrmessage()))
+            
             close(pbm) 
 
   
@@ -3835,7 +3915,10 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                   if(!is.null(fit)) { break }   
                }
             }
-            if(is.null(fit)) {         
+            if(is.null(fit)) {        
+            
+            message("  Optimization error. Last error message: ",paste(geterrmessage()))
+            
                close(pbm) 
 
   
@@ -3917,6 +4000,8 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                step <- subrun
             
             if (round(nand1, digits=accuracy+1) == round(nand2, digits=accuracy+1)) {
+            
+            #message("  Distribution modulus iterations finished after subrun: ",subrun)
 
                   nand <- nandmin
                   
@@ -3938,6 +4023,9 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                      if(!is.null(fit)) { break }   
                   }
                   if(is.null(fit)) { 
+                  
+                  message("  Optimization error. Last error message: ",paste(geterrmessage()))
+                  
                   close(pbm) 
 
   
@@ -4382,6 +4470,8 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
             
             
             if (round(nand1, digits=accuracy+1) == round(nand2, digits=accuracy+1)) {
+            
+            #message("  Distribution modulus iterations finished after subrun: ",subrun)
 
             #print("if nand1==nand2")
                   nand <- nandmin
@@ -4404,6 +4494,8 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
                      if(!is.null(fit)) { break }   
                   }
                   if(is.null(fit)) { 
+                  
+                  message("  Optimization error. Last error message: ",paste(geterrmessage()))
                   
                     close(pbm) 
 
@@ -4720,6 +4812,8 @@ starterr2 <- c(boundsNl[2], boundsNl[2]+(boundsNu[2]-boundsNl[2])/6, boundsNl[2]
       if (sum(is.na(sumerrsq)) == 64) {
          #dann kein verlgeichswert vorhanden -> abbruch und neue bounds oder neues modell fordern
          close(pbm)
+         
+         message("  Optimization errors for all particle size steps. Last error message: ",paste(geterrmessage()))
          
          winmod <- tktoplevel()
   tkwm.title(winmod,"Optimization error")
@@ -5409,6 +5503,8 @@ setTkProgressBar(pbm, 0, label=paste("Iteration step of particle size calculatio
 
 close(pbm) 
 
+message("  Optimization finished after iteration number: ",run)
+
 optd <- c(dmin, dgap, dmax)
 optn <- c(nand, ndf)
 
@@ -5440,6 +5536,9 @@ if (nacount > 0) {
         #variable muss erst noch global definiert werden; hierin sollen curve-fit-error-NAs aufszummiert werden, damit gewarnt werdne kann, das snicht alles glatt lief
         
         tkmessageBox(title = "Fitting errors occurred", message="During the calculation, fitting errors occurred. Usually they occur if the model itself does not fit the data well or if the bounds were not well specified. However, the found final values might be correct because typically the fitting errors occur if the data and model with bounds do not fit well together.\n\nTo check the results, you could run the calculation again with bounds near around the calculated results which will be shown after this message.", icon = "warning", type = "ok")
+        
+        
+        message("  Fitting errors occurred (maximum numbers are 4 for Andreasen and Psi models, 16 for Kawamura, Dinger/Funk and Modified Psi models, and 64 for Modified Kawamura model): ",nacount)
       
       }
 
@@ -5456,7 +5555,10 @@ if (nacount > 0) {
 resetd <- optd
 resetn <- optn
 
+message("")
 valparam <- paramsft(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol,ModSelection,optd,optn,resetd,resetn,namd,namn,d10,d25,d50,d75,d90,Den,Sssa,price,sumerrsq)
+message("END model parameter finetuning function, RETURN value: ",valparam,"\n")
+
 return(valparam)  
 
   #return 0 for quit ParSD

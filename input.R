@@ -26,6 +26,8 @@ openmat <- function(fun, rec) {
   #return 1 for back to main menu
   #return 2 (or else) for back to open recipe or database
  
+ message("BEGIN Select materials function\n")
+ 
   if (rec == 2) {
     dbfile <- tk_choose.files(caption="Select database with raw materials", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))   
     if (length(dbfile) == 0) { return(2) }
@@ -46,6 +48,8 @@ openmat <- function(fun, rec) {
         tkmessageBox(title = "Too many materials chosen", message="Maximum number of materials to select is 20.", icon = "info", type = "ok")
       } else { break }
     } #while TRUE mat selection
+    
+    message("  Number of selected materials: ",length(MatSelection),"\n")
 
       #Get prices
       prices <- vector(length=length(MatSelection))
@@ -181,7 +185,7 @@ openmat <- function(fun, rec) {
 
       break
 } #while add another source
-    
+    message("  Total number of selected materials: ",length(MatSelection1)+length(MatSelection2),"\n")
     
     #Get densities of selected materials
         densities <- vector(length=length(MatSelection))
@@ -249,12 +253,13 @@ openmat <- function(fun, rec) {
   
   if (fun==2) { #design batch
         error <- bounds(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2)
+        message("END bounds function, RETURN value: ",error,"\n")
       } else if (fun==3) { #Verify recipe
         error <- batch(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,fun)
-        #tkmessageBox(title = "Not yet implemented", message="Function not yet implemented. Only designing a new batch is implemented.", icon = "info", type = "ok")
+        message("END batch function, RETURN value: ",error,"\n")
       } else if (fun==4) { #Model parameters
         error <- batch(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,fun) #<-0
-        #tkmessageBox(title = "Not yet implemented", message="Function not yet implemented. Only designing a new batch is implemented.", icon = "info", type = "ok")
+        message("END batch function, RETURN value: ",error,"\n")
       }
       
       return(error)
@@ -379,8 +384,10 @@ bounds <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2
   #return 1 for back to main menu
   #return 2 (or else) for back to open recipe or database
 
-  #hier weiter
+  
   while (TRUE) {
+  
+  message("BEGIN bounds function\n")
   
    winmod <- tktoplevel(bg=hintergrund)
   tkwm.title(winmod,"Choose bounds type")
@@ -427,6 +434,8 @@ bounds <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2
   var <- tclvalue(cm)
   
   tkdestroy(winmod)
+  
+  message("  Specify bounds in 3 wt%, 4 vol%, 5 not? (1 Main menu, 2 Material selection) Decision: ",var)
   
   if (var < 3) { return(var) 
   } else if (var==3) { 
@@ -526,6 +535,7 @@ bounds <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2
 
 if (all(boundsLowMass==boundsUpMass) || all(boundsLowIn==boundsUpIn)) {
 tkmessageBox(title = "Definition error", message="All specified lower and upper bounds are equal, giving a fully defined batch and nothing to optimize or fit. You may choose other bounds or one of the other application functions: 'Verify a batch' or 'Calculate model parameters'.", icon = "error", type = "ok")
+message("  All specified lower and upper bounds are equal.")
 next
 }
 
@@ -536,20 +546,22 @@ if (!is.null(modelsummary)) {
 
   #ask if to keep last model
   KeepMod <- tkmessageBox(title = "Keep model?", message="Do you want to keep the model from the last run?", icon = "question", type = "yesno")
+  
+  message("  Keep model? Decision: ",KeepMod,"\n")
 
     if (tclvalue(KeepMod) == "yes") {
      value <- design(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsLowMass,boundsUpMass,boundsLowIn,boundsUpIn)
-
+     message("END design function, RETURN value: ",value,"\n")
     }
     else {
      value <- model(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsLowMass,boundsUpMass,boundsLowIn,boundsUpIn)
-
+     message("END model function, RETURN value: ",value,"\n")
     }
 
 } else {
-
+message("")
 value <- model(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsLowMass,boundsUpMass,boundsLowIn,boundsUpIn)
-
+message("END model function, RETURN value: ",value,"\n")
 }
 
 #return 0 for quit ParSD
@@ -590,6 +602,8 @@ model <- function(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,M
   }
   
    while (TRUE) {
+   
+   message("BEGIN model function\n")
   
   winmod <- tktoplevel(bg=hintergrund)
   tkwm.title(winmod,"Choose model for fitting")
@@ -642,6 +656,8 @@ model <- function(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,M
   #print(var)
   
   tkdestroy(winmod)
+  
+  message("  Choose model (1 Main menu, 2 Material selection, 3 Bounds, 4 Andreasen model, 5 Dinger/Funk model, 6 Psi model, 7 Kawamura model, 8 Modified Psi model, 9 Modified Kawamura model, 10 Free model): ",var)
   
   if (var < 4) { return(var) } 
   
@@ -1020,13 +1036,15 @@ VolModel <<- vector(length=length(preparation$Diameter))
   
     #there should be asked if a model can be opened from file
     FreeMod <- tkmessageBox(title = "Load Other/free model", message="Do you have the model saved?", icon = "question", type = "yesno")
+    message("  Free model saved? ",FreeMod)
 
     if (tclvalue(FreeMod) == "yes") {
     
       FileMod <- tk_choose.files(caption="Select a saved model", filters=matrix(c("CSV files", ".csv", "All files", ".*"), 2, 2, byrow=TRUE))
-    
+      
 
       if (length(FileMod) == 0) { next } #back to model selection if cancelled
+      message("  Model saved: ",FileMod)
       
         modeldf <- read.csv2(file=FileMod,header=TRUE,check.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype))
         
@@ -1056,6 +1074,8 @@ VolModel <<- vector(length=length(preparation$Diameter))
     modelinfo <<- vector(length=1)
     modelinfo[1] <<- as.character(vals[1])
     modelsummary <<- paste(modelinfo[1])
+    
+    message("  New model: ",modelinfo[1])
     
     modelparam <<- modelinfo
     modelvalue <<- vector(length=1)
@@ -1178,16 +1198,20 @@ VolModel <<- vector(length=length(preparation$Diameter))
     #if(!is.null(vals)) { 
     
       FreeMod <- tkmessageBox(title =paste("Save",modelinfo[1]), message="Do you want to save the model? If yes, save as *.csv-file, please.", icon = "question", type = "yesno")
+      
+      message("  Save model? ",FreeMod)
 
       if (tclvalue(FreeMod) == "yes") {
       
         FileMod = tclvalue(tcl("tk_getSaveFile"))
-        if (FileMod != "") { 
+        if (FileMod != "") {
+        
         
         modeldf <- data.frame(cbind(preparation$Diameter, VolModel))
         colnames(modeldf) <- c("Diameter",modelinfo[1])
         
         write.table(modeldf, file=FileMod, row.names=FALSE,col.names=TRUE,dec=tclvalue(decpoint),sep=tclvalue(csvtype)) 
+        message("  Save model: ",FileMod)
         }
     
       } #if save
@@ -1210,7 +1234,10 @@ VolModel <<- vector(length=length(preparation$Diameter))
   
   } #else choose free model
   
+  message("  Model fully defined.\n")
+  
   valmod <- design(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsLowMass,boundsUpMass,boundsLowIn,boundsUpIn)
+  message("END design function, RETURN value: ",valmod,"\n")
   
   #return 0 for quit ParSD
   #return 1 for back to main menu
@@ -1233,7 +1260,7 @@ if (valmod < 4) { return(valmod) }
 
 
 
-#HIER WEITER
+
 
 batch <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,fun) {
 
@@ -1243,6 +1270,8 @@ batch <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,
 
   #hier weiter
   while (TRUE) {
+  
+  message("BEGIN batch function\n")
   
    winmod <- tktoplevel(bg=hintergrund)
   tkwm.title(winmod,"Choose batch type")
@@ -1287,6 +1316,8 @@ batch <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,
   var <- tclvalue(cm)
   
   tkdestroy(winmod)
+  
+  message("  Define batch in (1, Main menu, 2 Material selection, 3 wt%, 4 vol%): ",var)
   
   if (var < 3) { return(var) 
   } else if (var==3) { #in mass%
@@ -1352,49 +1383,55 @@ batch <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,
 if (round(100*sum(boundsVol),digits=accuracy)!=100 || round(100*sum(boundsMass),digits=accuracy)!=100) {
 
 tkmessageBox(title = "Batch definition error", message="The sum of the batch component amounts is not 100%.", icon = "error", type = "ok")
+message("  The sum of the batch component amounts is not 100%.")
 next
 
 }
 
-
-
+message("  Batch defined.")
 
 if (!is.null(modelsummary)) {
 
   #ask if to keep last model
   KeepMod <- tkmessageBox(title = "Keep model?", message="Do you want to keep the model from the last run?", icon = "question", type = "yesno")
+  
+  message("  Keep model? ",KeepMod,"\n")
 
     if (tclvalue(KeepMod) == "yes") {
     
      if (fun==3) {
      value <- verify(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol)
+     message("END verify function, RETURN value: ",value,"\n")
      } else if (fun == 4) {
      value <- calcparams(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol,ModSelection,boundsLMod,boundsUMod,startopt)
-     #tkmessageBox(title = "Not yet implemented", message="Function not yet implemented.", icon = "info", type = "ok")
+     message("END calculate model parameters function, RETURN value: ",value,"\n")
      }
 
     }
     else {
      if (fun==3) {
      value <- modelver(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol)
+     message("END verify-model function, RETURN value: ",value,"\n")
      } else if (fun == 4) {
      value <- modelcalc(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol)
-     #tkmessageBox(title = "Not yet implemented", message="Function not yet implemented.", icon = "info", type = "ok")
+     message("END calculate-model-parameters-model function, RETURN value: ",value,"\n")
      }
 
     }
 
 } else {
 
+message("")
+
 if (fun==3) {
      value <- modelver(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol)
+     message("END verify-model function, RETURN value: ",value,"\n")
      } else if (fun == 4) {
      value <- modelcalc(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol)
-     #tkmessageBox(title = "Not yet implemented", message="Function not yet implemented.", icon = "info", type = "ok")
+     message("END calculate-model-parameters-model function, RETURN value: ",value,"\n")
      }
 
-#value <- 3
-#modelver(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol)
+
 
 }
 
@@ -1405,7 +1442,7 @@ if (fun==3) {
 
 if (value < 3) { return(value) }
 
-} #while loop bounds 
+} #while loop batch
 
 }
 #end batch()

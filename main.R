@@ -532,9 +532,7 @@ message("Create new database: ",DBcreate,"\n")
         
         #appdb <- createdb(dbfile=DBcreate, dnum=cntd)
         appdb <- createdb(dbfile=DBcreate)
-        message("END create database function")
-        
-        message("RETURN value of function to create database: ",appdb,"\n")
+        message("END create database function, RETURN value: ",appdb,"\n")
         #has to be updated?
         if (appdb == 0) { break } #quit
         if (appdb == 1) { break } #return to main menu
@@ -630,7 +628,7 @@ message("BEGIN Main functions\n")
   
   
   appdb <- openmat(fun=var1, rec=var2)
-  message("RETURN value of chosen main function: ",appdb,"\n")
+  message("END Select materials function, RETURN value: ",appdb,"\n")
   
   if (appdb == 0) { break } #quit
   if (appdb == 1) { break } #return to main menu
