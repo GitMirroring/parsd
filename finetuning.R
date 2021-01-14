@@ -1,7 +1,7 @@
 #---
 #ParSD
 #Tool to design and analyze particle size distributions
-#Copyright (C) 2020 Jens Fruhstorfer
+#Copyright (C) 2020, 2021 Jens Fruhstorfer
 #
 #
 #This file is part of ParSD.
@@ -26,6 +26,8 @@ lc <- "x"
 mag <- 1.2
 
 while (TRUE) {
+
+message("  Loading model parameter finetuning window")
 
 parft <- tktoplevel(bg=hintergrund)
 tkwm.title(parft, "Parameter fine-tuning")	
@@ -185,6 +187,8 @@ modeldb <- data.frame(cbind(c(tuning$Diameter,NA,modelvalue,NA,round(cor(tuning$
         write.table(modeldb,file=paste(parent,"/",savename,"/",savename,"-model.csv",sep=""),row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model-Fit and Batch;Diameter in",tclvalue(dunit)),"Q(Model-Fit) in %","Q(Batch) in %","Squared deviation"),quote=FALSE)
         } #!is.null savename
         } #!is.na
+        
+        message("  Results saved in folder: ",paste(parent,savename,sep=pathsep))
 }
 
 
@@ -236,7 +240,7 @@ if (is.null(dbinfo2)) {
          write.table(matdb, file=FileRec, row.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="") 
 
         } #else -> 2 files
-
+message("  Saved recipe: ",FileRec)
 }
 }
 
@@ -258,7 +262,7 @@ batchdb <- data.frame(cbind(c(round(100*boundsVol, digits=accuracy),round(100*su
      #   rownames(batchdb) <- c(MatSelection,"Batch:")
 
 	 write.table(batchdb,file=FileBatch,row.names=c(MatSelection,"Batch:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c("Material;Vol%","Mass%","Density","SSA","Price per MT"),quote=FALSE)
-
+message("  Saved batch: ",FileBatch)
 }
 }
 
@@ -294,7 +298,7 @@ modeldb <- data.frame(cbind(c(tuning$Diameter,NA,modelvalue,NA,round(cor(tuning$
         
         
         write.table(modeldb,file=FileFit,row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model-Fit and Batch;Diameter in",tclvalue(dunit)),"Q(Model-Fit) in %","Q(Batch) in %","Squared deviation"),quote=FALSE)
-
+message("  Saved fit: ",FileFit)
 }
 }
 
@@ -317,7 +321,7 @@ lines(x=tuning$Diameter,y=tuning$CurveFit,lty=2)
 legend("bottomright", c("Model-Fit","Batch"), lty=c(1,2), inset=0.01)
 
 dev.off(length(dev.list())+1)
-
+message("  Saved plot: ",FilePlot)
 }
 
 }
@@ -343,6 +347,7 @@ for(i in seq(from=1, to=length(optn), by=1)) {
 	
 	
 submit <- function() {
+message("  Recalculating...")
 
 for(i in seq(from=1, to=length(optd), by=1)) {
         optd[i] <<- as.numeric(tclvalue(tclvarsD[[i]]))
@@ -500,7 +505,9 @@ submit.but <- tkbutton(parft, text="Calculate", bg=knoepfe, command=submit)
 
 
 
-infob <- function() {		
+infob <- function() {
+message("  Batch info.")
+
         batchwin <- tktoplevel()
 tkwm.title(batchwin, "Batch information")	
  tkraise(batchwin)
@@ -548,6 +555,7 @@ info.but <- tkbutton(parft, text='Batch info', bg=knoepfe, command=infob)
 
 
 modplot <- function() {
+message("  Plot adjustment")
 
 ap <- varEntryDialog(vars=c('xb1', 'xb2', 'yb1', 'yb2', 'lc', 'mag'), labels=c('Lower limit of x-axis:', 'Upper limit of x-axis:', 'Lower limit of y-axis:', 'Upper limit of y-axis:', 'Logarithmic axis? (type x, y, xy, or leave empty):', 'Magnification of axis-labels etc.:'), title='Adjust plot',prompt='Adjust plot properties:',preset=c(xb[1],xb[2],yb[1],yb[2],lc,mag))
 
@@ -571,7 +579,7 @@ modplot.but <- tkbutton(parft, text='Adjust plot', bg=knoepfe, command=modplot)
 
 
 replot <- function(renew="no") {
-
+message("  Open/Close/Refresh plot")
 	if (is.null(dev.list())) {
 
         if (os=="linux") { X11(title="ParSD: Fit model parameters") }
@@ -721,6 +729,8 @@ tkwait.variable(done)
 don <- tclvalue(done)
 tkdestroy(parft) 
 
+message("  Chosen action (0 Quit, 1 Main menu, 2 Material Selection, 3 Batch definition, 4 Model bounds, 5 Apply window options): ",don,"\n")
+
 if (don < 5) {
 if ( !is.null(dev.list()) ) { 
 
@@ -756,9 +766,11 @@ return(don)
 
 volumeft <- function(volreset,volchange,masses,densities,ssa,prices,Den,Sssa,price,d10,d25,d50,d75,d90,tuning,CurveFit,sumerrsq,MatSelection,MatSelection1,MatSelection2,dbinfo,dbinfo2,xb,yb,lc,mag,errsq) {
 
+message("BEGIN vol%-finetuning function\n")
+
 while (TRUE) {
 
-
+message("  Loading vol%-finetuning window")
 
 #print(volchange)
 #print(masses)
@@ -941,6 +953,8 @@ batchdb <- data.frame(cbind(c(round(100*volchange, digits=accuracy),round(100*su
         write.table(modeldb,file=paste(parent,"/",savename,"/",savename,"-model-ft.csv",sep=""),row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model and fit;Diameter in",tclvalue(dunit)),"Q(Model) in %","Q(Fit,fine-tuned) in %","Squared deviation"),quote=FALSE)
         } #!is.null savename
         } #!is.na
+        
+        message("  Results saved in folder: ",paste(parent,savename,sep=pathsep))
 }
 
 
@@ -987,7 +1001,7 @@ if (is.null(dbinfo2)) {
          write.table(matdb, file=FileRec, row.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="") 
 
         } #else -> 2 files
-
+message("  Saved recipe: ",FileRec)
 }
 }
 
@@ -1009,7 +1023,7 @@ lines(x=tuning$Diameter,y=CurveFit,lty=2)
 legend("bottomright", c("Model","Fit(fine-tuned)"), lty=c(1,2), inset=0.01)
 
 dev.off(length(dev.list())+1)
-
+message("  Saved plot: ",FilePlot)
 }
 
 }
@@ -1028,7 +1042,7 @@ batchdb <- data.frame(cbind(c(round(100*volchange, digits=accuracy),round(100*su
      #   rownames(batchdb) <- c(MatSelection,"Batch:")
 
 	 write.table(batchdb,file=FileBatch,row.names=c(MatSelection,"Batch:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c("Material;Vol%(fine-tuned)","Mass%","Density","SSA","Price per MT"),quote=FALSE)
-
+message("  Saved batch: ",FileBatch)
 }
 }
 
@@ -1043,7 +1057,7 @@ modeldb <- data.frame(cbind(c(tuning$Diameter,NA,modelvalue,NA,round(cor(tuning$
         
         
         write.table(modeldb,file=FileFit,row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model and fit;Diameter in",tclvalue(dunit)),"Q(Model) in %","Q(Fit,fine-tuned) in %","Squared deviation"),quote=FALSE)
-
+message("  Saved fit: ",FileFit)
 }
 }
 
@@ -1053,6 +1067,8 @@ modeldb <- data.frame(cbind(c(tuning$Diameter,NA,modelvalue,NA,round(cor(tuning$
 
 
 modplotv <- function() {
+
+message("  Plot adjustment")
 
 ap <- varEntryDialog(vars=c('xb1', 'xb2', 'yb1', 'yb2', 'lc', 'mag'), labels=c('Lower limit of x-axis:', 'Upper limit of x-axis:', 'Lower limit of y-axis:', 'Upper limit of y-axis:', 'Logarithmic axis? (type x, y, xy, or leave empty):', 'Magnification of axis-labels etc.:'), title='Adjust plot',prompt='Adjust plot properties:',preset=c(xb[1],xb[2],yb[1],yb[2],lc,mag))
 
@@ -1076,6 +1092,8 @@ modplotv.but <- tkbutton(volft, text='Adjust plot', bg=knoepfe, command=modplotv
 
 
 replotv <- function(renew="no") {
+
+message("  Open/Close/Refresh plot")
 
 	if (is.null(dev.list())) {
 
@@ -1132,6 +1150,8 @@ resetv <- function() {
 	
 	
 submitv <- function() {
+
+message("  Recalculating...")
 
 		for(i in seq_along(entries)) {
 
@@ -1484,6 +1504,8 @@ tkwait.variable(donev)
 done <- tclvalue(donev)
 tkdestroy(volft) 
 
+message("  Chosen action (0 Quit, 1 Main menu, 2 Material Selection, 3 Bounds, 4 Model selection, 5 Optimization results, 6 Apply window options): ",done,"\n")
+
 if (done < 6) {
 if ( !is.null(dev.list()) ) { 
 
@@ -1508,9 +1530,11 @@ return(done)
 
 weightft <- function(massreset,masschange,volumes,densities,ssa,prices,Den,Sssa,price,d10,d25,d50,d75,d90,tuning,CurveFit,sumerrsq,MatSelection,MatSelection1,MatSelection2,dbinfo,dbinfo2,xb,yb,lc,mag,errsq) {
 
+message("BEGIN wt%-finetuning function\n")
+
 while (TRUE) {
 
-
+message("Loading wt%-finetuning window")
 
 #print(volchange)
 #print(masses)
@@ -1698,6 +1722,7 @@ batchdb <- data.frame(cbind(c(round(100*volumes, digits=accuracy),round(100*sum(
         write.table(modeldb,file=paste(parent,"/",savename,"/",savename,"-model-ft.csv",sep=""),row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model and fit;Diameter in",tclvalue(dunit)),"Q(Model) in %","Q(Fit,fine-tuned) in %","Squared deviation"),quote=FALSE)
         } #!is.null savename
         } #!is.na
+        message("  Results saved in folder: ",paste(parent,savename,sep=pathsep))
 }
 
 
@@ -1752,7 +1777,7 @@ if (is.null(dbinfo2)) {
          write.table(matdb, file=FileRec, row.names=FALSE,dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="") 
 
         } #else -> 2 files
-
+message("  Saved recipe: ",FileRec)
 }
 }
 
@@ -1777,7 +1802,7 @@ lines(x=tuning$Diameter,y=CurveFit,lty=2)
 legend("bottomright", c("Model","Fit(fine-tuned)"), lty=c(1,2), inset=0.01)
 
 dev.off(length(dev.list())+1)
-
+message("  Saved plot: ",FilePlot)
 }
 
 }
@@ -1799,7 +1824,7 @@ batchdb <- data.frame(cbind(c(round(100*volumes, digits=accuracy),round(100*sum(
      #   rownames(batchdb) <- c(MatSelection,"Batch:")
 
 	 write.table(batchdb,file=FileBatch,row.names=c(MatSelection,"Batch:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c("Material;Vol%(fine-tuned)","Mass%","Density","SSA","Price per MT"),quote=FALSE)
-
+message("  Saved batch: ",FileBatch)
 }
 }
 
@@ -1815,12 +1840,14 @@ modeldb <- data.frame(cbind(c(tuning$Diameter,NA,modelvalue,NA,round(cor(tuning$
         
         
         write.table(modeldb,file=FileFit,row.names=c(rep(" ",length(tuning$Diameter)),"-----",modelparam,"-----","Corr. coeff.:","Sum. sq. dev.:"),dec=tclvalue(decpoint),sep=tclvalue(csvtype), na="",col.names=c(paste("Model and fit;Diameter in",tclvalue(dunit)),"Q(Model) in %","Q(Fit,fine-tuned) in %","Squared deviation"),quote=FALSE)
-
+message("  Saved fit: ",FileFit)
 }
 }
 
 
 modplotm <- function() {
+
+message("  Plot adjustment")
 
 ap <- varEntryDialog(vars=c('xb1', 'xb2', 'yb1', 'yb2', 'lc', 'mag'), labels=c('Lower limit of x-axis:', 'Upper limit of x-axis:', 'Lower limit of y-axis:', 'Upper limit of y-axis:', 'Logarithmic axis? (type x, y, xy, or leave empty):', 'Magnification of axis-labels etc.:'), title='Adjust plot',prompt='Adjust plot properties:',preset=c(xb[1],xb[2],yb[1],yb[2],lc,mag))
 
@@ -1845,6 +1872,8 @@ modplotm.but <- tkbutton(massft, text='Adjust plot', bg=knoepfe, command=modplot
 
 
 replotm <- function(renew="no") {
+
+message("  Open/Close/Refresh plot")
 
 	if (is.null(dev.list())) {
 
@@ -1907,6 +1936,8 @@ resetm <- function() {
 	
 	
 submitm <- function() {
+
+message("  Recalculating...")
 
 		for(i in seq_along(entriesm)) {
 
@@ -2272,6 +2303,8 @@ tkwait.variable(donev)
 
 done <- tclvalue(donev)
 tkdestroy(massft) 
+
+message("  Chosen action (0 Quit, 1 Main menu, 2 Material Selection, 3 Bounds, 4 Model selection, 5 Optimization results, 6 Apply window options): ",done,"\n")
 
 if (done < 6) {
 if ( !is.null(dev.list()) ) { 

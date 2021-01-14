@@ -1,7 +1,7 @@
 #---
 #ParSD
 #Tool to design and analyze particle size distributions
-#Copyright (C) 2020 Jens Fruhstorfer
+#Copyright (C) 2020, 2021 Jens Fruhstorfer
 #
 #
 #This file is part of ParSD.
@@ -5538,9 +5538,9 @@ if (nacount > 0) {
         tkmessageBox(title = "Fitting errors occurred", message="During the calculation, fitting errors occurred. Usually they occur if the model itself does not fit the data well or if the bounds were not well specified. However, the found final values might be correct because typically the fitting errors occur if the data and model with bounds do not fit well together.\n\nTo check the results, you could run the calculation again with bounds near around the calculated results which will be shown after this message.", icon = "warning", type = "ok")
         
         
-        message("  Fitting errors occurred (maximum numbers are 4 for Andreasen and Psi models, 16 for Kawamura, Dinger/Funk and Modified Psi models, and 64 for Modified Kawamura model): ",nacount)
+        message("  ",nacount," fitting errors occurred. Last error message was:\n  ",paste(geterrmessage()))
       
-      }
+      } else { message("") }
 
       
 #----------------------
@@ -5555,7 +5555,7 @@ if (nacount > 0) {
 resetd <- optd
 resetn <- optn
 
-message("")
+
 valparam <- paramsft(MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,MatSelection1,MatSelection2,boundsMass,boundsVol,ModSelection,optd,optn,resetd,resetn,namd,namn,d10,d25,d50,d75,d90,Den,Sssa,price,sumerrsq)
 message("END model parameter finetuning function, RETURN value: ",valparam,"\n")
 
