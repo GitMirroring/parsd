@@ -5538,7 +5538,7 @@ if (nacount > 0) {
         tkmessageBox(title = "Fitting errors occurred", message="During the calculation, fitting errors occurred. Usually they occur if the model itself does not fit the data well or if the bounds were not well specified. However, the found final values might be correct because typically the fitting errors occur if the data and model with bounds do not fit well together.\n\nTo check the results, you could run the calculation again with bounds near around the calculated results which will be shown after this message.", icon = "warning", type = "ok")
         
         
-        message("  ",nacount," fitting errors occurred. Last error message was:\n  ",paste(geterrmessage()))
+        message("  Fitting errors occurred. Last error message was:\n  ",paste(geterrmessage()))
       
       } else { message("") }
 
