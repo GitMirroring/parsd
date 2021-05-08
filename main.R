@@ -32,7 +32,7 @@ if(!require("tcltk")) install.packages("tcltk")
 #sizeverify <- file.size(file="verify.R")
 #sizeapp <- sizeinput+sizedesign+sizeft+sizeverify
 
-version = "1.1"
+version = "1.2"
 
 errormsgopt <- "The optimization went wrong. This typically can be solved by better\nstarting values. You may try to set or change some bounds or bound values.\nFor more complex models it is also possible, that more than one solution\nof the optimization exists. Nevertheless, also then adjusting the bounds\nmight solve the problem. Otherwise, it is possible that the defined batch\n(e.g. a strongly monomdal batch) cannot be fitted by the selected model.\nYou may check your input data from the database as well as the model\nformulas (cf. Documentation)."
 
@@ -103,7 +103,7 @@ message(" Standard values for ",stdmodel," model")
 
 if (stdmodel=="Andreasen") {
 
-vals <- varEntryDialog(vars=c('stdandn'), labels=c('Distribution modulus n(And):'), title="Standard values for the Andreasen model",prompt="The standard maximum particle size is calculated from\nthe chosen materials. You may choose a standard distribution\nmodulus. A literature value (0.53) is set if you leave the\nfield empty. Further and citation information can be found in\nthe Documentation.",preset=c(stdandn))
+vals <- varEntryDialog(vars=c('stdandn'), labels=c('Distribution modulus n(And):'), title="Standard values for the Andreasen model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose a standard distribution modulus. A literature\nvalue (0.53) is set if you leave the field empty. The distribution\nmodulus depends on the application: Check the Methodology Documentation\nfor further and citation information.",preset=c(stdandn))
     if(!is.null(vals)) { 
     
      stdandn <<- as.numeric(vals[1])
@@ -115,7 +115,7 @@ vals <- varEntryDialog(vars=c('stdandn'), labels=c('Distribution modulus n(And):
 
 if (is.na(stddfdmin)) { stddfdmin <- "" }
 
-vals <- varEntryDialog(vars=c('stddfdmin','stddfn'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),'Distribution modulus n(DF):'), title="Standard values for the Dinger/Funk model",prompt="The standard maximum particle size is calculated from\nthe chosen materials. You may choose a standard distribution\nmodulus and minimum particle size. A literature value (0.37) is set for\nthe distribution modulus if you leave the field empty. For the\nminimum particle size it is replaced later-on by the smallest particle size\nlisted in the database or recipe. Further and citation\ninformation can be found in the Documentation.",preset=c(stddfdmin,stddfn))
+vals <- varEntryDialog(vars=c('stddfdmin','stddfn'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),'Distribution modulus n(DF):'), title="Standard values for the Dinger/Funk model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose a standard distribution modulus and minimum\nparticle size. A literature value (0.37) is set for the distribution modulus\nif you leave the field empty. For the minimum particle size it\nis replaced later-on by the smallest particle size listed in the database or recipe.\nThe distribution modulus depends on the application: Check\nthe Methodology Documentation for further and citation information.",preset=c(stddfdmin,stddfn))
     if(!is.null(vals)) { 
     
      stddfdmin <<- as.numeric(vals[1])
@@ -128,7 +128,7 @@ vals <- varEntryDialog(vars=c('stddfdmin','stddfn'), labels=c(paste('Minimum par
         
 } else if (stdmodel=="Psi") {
 
-vals <- varEntryDialog(vars=c('stdpsinmin','stdpsinmax'), labels=c('Minimum distribution modulus n(min):','Maximum distribution modulus n(max):'), title="Standard values for the Psi model",prompt="The standard maximum particle size is calculated from\nthe chosen materials. You may choose standard distribution\nmoduli. Literature values (0.2 and 0.6, respectively) are set for\nthe distribution moduli if you leave the fields empty. Further\nand citation information can be found in the Documentation.",preset=c(stdpsinmin,stdpsinmax))
+vals <- varEntryDialog(vars=c('stdpsinmin','stdpsinmax'), labels=c('Minimum distribution modulus n(min):','Maximum distribution modulus n(max):'), title="Standard values for the Psi model",prompt="The standard maximum particle size is calculated from\nthe chosen materials. You may choose standard distribution\nmoduli. Literature values (0.2 and 0.6, respectively) are set for\nthe distribution moduli if you leave the fields empty. The\ndistribution moduli depend on the application: Check the Methodology\nDocumentation for further and citation information.",preset=c(stdpsinmin,stdpsinmax))
     if(!is.null(vals)) { 
     
      stddfdmin <<- as.numeric(vals[1])
@@ -143,7 +143,7 @@ vals <- varEntryDialog(vars=c('stdpsinmin','stdpsinmax'), labels=c('Minimum dist
 
 if (is.na(stdmpsidmin)) { stdmpsidmin <- "" }
 
-vals <- varEntryDialog(vars=c('stdmpsidmin','stdmpsinmin','stdmpsinmax'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),'Minimum distribution modulus n(min):','Maximum distribution modulus n(max):'), title="Standard values for the Modified Psi model",prompt="The standard maximum particle size is calculated from\nthe chosen materials. You may choose standard distribution\nmoduli and a minimum particle size. Literature values (0.4 and 0.6, respectively) are set for\nthe distribution moduli if you leave the fields empty. For the\nminimum particle size it is replaced later-on by the smallest particle size\nlisted in the database or recipe. Further and citation\ninformation can be found in the Documentation.",preset=c(stdmpsidmin,stdmpsinmin,stdmpsinmax))
+vals <- varEntryDialog(vars=c('stdmpsidmin','stdmpsinmin','stdmpsinmax'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),'Minimum distribution modulus n(min):','Maximum distribution modulus n(max):'), title="Standard values for the Modified Psi model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose standard distribution moduli and a minimum\nparticle size. Literature values (0.1 and 0.5, respectively) are set for the\ndistribution moduli if you leave the fields empty. For the minimum particle\nsize it is replaced later-on by the smallest particle size listed\nin the database or recipe. The distribution moduli depend on the\napplication: Check the Methodology Documentation\nfor further and citation information.",preset=c(stdmpsidmin,stdmpsinmin,stdmpsinmax))
     if(!is.null(vals)) { 
     
      stdmpsidmin <<- as.numeric(vals[1])
@@ -161,7 +161,7 @@ vals <- varEntryDialog(vars=c('stdmpsidmin','stdmpsinmin','stdmpsinmax'), labels
 
 #if (is.na(stdmpsidmin)) { stdmpsidmin <- "" }
 
-vals <- varEntryDialog(vars=c('stdkawadgap','stdkawanand','stdkawanfur'), labels=c(paste('Gap particle size d(min) in ',tclvalue(dunit),':',sep=""),'Distribution modulus (Andreasen-part):','Distribution modulus (Furnas-part):'), title="Standard values for the Kawamura model",prompt="The standard maximum particle size is calculated from\nthe chosen materials. You may choose standard distribution\nmoduli and a gap particle size. Literature values (88 um, 0.3 and 0.78, respectively) are set for\nthe gap particle size and the distribution moduli if you leave\nthe fields empty. Further and citation information can be found in the Documentation.",preset=c(stdkawadgap,stdkawanand,stdkawanfur))
+vals <- varEntryDialog(vars=c('stdkawadgap','stdkawanand','stdkawanfur'), labels=c(paste('Gap particle size d(min) in ',tclvalue(dunit),':',sep=""),'Distribution modulus (Andreasen-part):','Distribution modulus (Furnas-part):'), title="Standard values for the Kawamura model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose standard distribution moduli and a gap\nparticle size. Literature values (88 um, 0.3 and 0.78, respectively) are set for the\ngap particle size and the distribution moduli if you leave the fields\nempty. The parameters depend on the application: Check the\nMethodology Documentation for further and citation information.",preset=c(stdkawadgap,stdkawanand,stdkawanfur))
     if(!is.null(vals)) { 
     
      stdkawadgap <<- as.numeric(vals[1])
@@ -186,7 +186,7 @@ vals <- varEntryDialog(vars=c('stdkawadgap','stdkawanand','stdkawanfur'), labels
 
 if (is.na(stdmkawadmin)) { stdmkawadmin <- "" }
 
-vals <- varEntryDialog(vars=c('stdmkawadmin','stdmkawadgap','stdmkawanand','stdmkawanfur'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),paste('Gap particle size d(min) in ',tclvalue(dunit),':',sep=""),'Distribution modulus (Andreasen-part):','Distribution modulus (Furnas-part):'), title="Standard values for the Modified Kawamura model",prompt="The standard maximum particle size is calculated from\nthe chosen materials. You may choose standard distribution\nmoduli and a minimum and gap particle size. Literature values (0.37, 0.75 and 200 um, respectively) are set for\nthe distribution moduli and for the gap particle size if you leave the fields empty. For the\nminimum particle size it is replaced later-on by the smallest particle size\nlisted in the database or recipe. Further and citation\ninformation can be found in the Documentation.",preset=c(stdmkawadmin,stdmkawadgap,stdmkawanand,stdmkawanfur))
+vals <- varEntryDialog(vars=c('stdmkawadmin','stdmkawadgap','stdmkawanand','stdmkawanfur'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),paste('Gap particle size d(min) in ',tclvalue(dunit),':',sep=""),'Distribution modulus (Andreasen-part):','Distribution modulus (Furnas-part):'), title="Standard values for the Modified Kawamura model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose standard distribution moduli and a minimum\nand gap particle size. Literature values (0.08, 0.45 and 35.1 um, respectively) are set\nfor the distribution moduli and for the gap particle size if you leave the fields empty. For\nthe minimum particle size it is replaced later-on by the smallest\nparticle size listed in the database or recipe. The parameters depend\non the application: Check the Methodology Documentation for further\nand citation information.",preset=c(stdmkawadmin,stdmkawadgap,stdmkawanand,stdmkawanfur))
     if(!is.null(vals)) { 
     
      stdmkawadmin <<- as.numeric(vals[1])
@@ -219,9 +219,9 @@ message("END function to set standard values\n")
 
 
 finddmax <- function() {
-message("BEGIN function to set overgraining")
+message("BEGIN function to set percent of oversized grains")
 
-    vals <- varEntryDialog(vars=c('over'), labels=c('Overgraining in %:'), title="Automatic maximum particle size determination",prompt="Allowed overgraining during automatic determination\n of d(max) from chosen raw materials (common values 5-15%)",preset=c(overgraining))
+    vals <- varEntryDialog(vars=c('over'), labels=c('Amount of oversized grains in %:'), title="Automatic maximum particle size determination",prompt="Allowed percentage of oversized grains during automatic determination\nof d(max) from chosen raw materials (common values 5-15%)",preset=c(overgraining))
     if(!is.null(vals)) { 
     
      overgraining <<- as.numeric(vals[1])
