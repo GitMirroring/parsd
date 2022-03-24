@@ -1,6 +1,6 @@
 ParSD
 Tool to design and analyze particle size distributions
-Copyright (C) 2021 Jens Fruhstorfer
+Copyright (C) 2020-2022 Jens Fruhstorfer
 
 This file is part of ParSD.
 
@@ -14,7 +14,13 @@ See the GNU General Public License for more details. You should have received a 
 
 RELEASE NOTES
 
-Released version 1.2 (update)
+Released version 1.3
+24 Mar 2022
+
+  Fixed issues:
+    - Bug of required Mass% for defined/given batches in Vol% was fixed.
+
+Released version 1.2
 08 Jul 2021
 
   New features/improvements:

@@ -1,6 +1,6 @@
 ParSD
 Tool to design and analyze particle size distributions
-Copyright (C) 2020 Jens Fruhstorfer
+Copyright (C) 2020-2022 Jens Fruhstorfer
 
 This file is part of ParSD.
 
@@ -18,6 +18,8 @@ PDF-Reader
 
 
 2. Installation notes
+
+On windows, an issue with the writing-rights required by ParSD was reported when ParSD was put into the folder C:\Program Files. If you cannot install ParSD on a windows system, try to put it into a non-system folder.
 
 Go to subfolder 'Install' and run the starter corresponding to your operating system ('Linux-Starter', 'macOS-Starter.command' or 'Windows-Starter.bat'). For GNU/Linux operating system and macOS, basically, a shell-script is copied to the folder above (./..). In the shell-script, 'Rscript main.R' is executed to startup the application. For windows, the batch-script asks for the Rscript.exe-file, which is in your installation folder of R, possibly in the 'bin' subfolder. After selecting Rscript.exe, a batch-script including the path to Rscript.exe and calling main.R is created in the folder above (.\..).
 

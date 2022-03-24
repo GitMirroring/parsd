@@ -1,6 +1,6 @@
 #ParSD
 #Tool to design and analyze particle size distributions
-#Copyright (C) 2020, 2021 Jens Fruhstorfer
+#Copyright (C) 2020-2022 Jens Fruhstorfer
 #
 #This file is part of ParSD.
 #

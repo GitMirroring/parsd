@@ -1,7 +1,7 @@
 #---
 #ParSD
 #Tool to design and analyze particle size distributions
-#Copyright (C) 2020, 2021 Jens Fruhstorfer
+#Copyright (C) 2020-2022 Jens Fruhstorfer
 #
 #
 #This file is part of ParSD.
@@ -1355,8 +1355,9 @@ batch <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,
 
     boundsVolV <- varEntryDialog(vars=MatSelection, title='Batch',prompt='Adjust batch in %:',preset=boundsVol,cancellab='Back to Batch-Type Selection')
     if(is.null(boundsVolV)) { next }
- 
- boundsMassS <- 0
+    
+    if(!is.na(sum(densities))) { 
+  boundsMassS <- 0
 
     for (t in seq(from=1, to=length(MatSelection), by=1)) {
 
@@ -1373,6 +1374,34 @@ batch <- function (MatSelection,preparation,densities,ssa,prices,dbinfo,dbinfo2,
       }
 
  #tkmessageBox(title = "Given vol bounds", message=paste("Given vol bounds:\n",boundsVol), icon = "info", type = "ok")
+  } else {
+ #boundsMassS <- 0
+
+    for (t in seq(from=1, to=length(MatSelection), by=1)) {
+
+      boundsVol[t] <- as.numeric(boundsVolV[t])/100
+      boundsMass[t] <- boundsVol[t]#*densities[t]
+       # boundsMassS <- boundsMassS + boundsMass[t]
+        #print(paste("Material ",t," Vol%/100%: ",boundsVol[t],", Mass: ",boundsMass[t],", MassGes: ",boundsMassS))
+
+    }
+
+   #for (m in seq(from=1, to=length(MatSelection), by=1)) {
+    #    boundsMass[m] <- boundsMass[m]/boundsMassS
+     #   #print(paste("Material ",m," Vol%/100%: ",boundsVol[m],", Ma%/100%: ",boundsMass[m],", MassGes: ",boundsMassS))
+      #}
+
+ #tkmessageBox(title = "Given vol bounds", message=paste("Given vol bounds:\n",boundsVol), icon = "info", type = "ok")
+  }
+    
+    
+    
+    
+    
+    
+    
+ 
+ 
 
 }
 

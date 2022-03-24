@@ -1,7 +1,7 @@
 #---
 #ParSD
 #Tool to design and analyze particle size distributions
-#Copyright (C) 2020, 2021 Jens Fruhstorfer
+#Copyright (C) 2020-2022 Jens Fruhstorfer
 #
 #
 #This file is part of ParSD.
@@ -530,13 +530,28 @@ tkgrid(tklabel(batchwin, text="Material"), tklabel(batchwin, text="Vol%"), tklab
 
 tkgrid(ttkseparator(batchwin), ttkseparator(batchwin), ttkseparator(batchwin), ttkseparator(batchwin), ttkseparator(batchwin), ttkseparator(batchwin), columnspan=6, pady=tclvalue(ygap), padx=10, sticky="we")
 
-for (i in seq(from=1, to=length(MatSelection), by=1)) {
+if(!is.na(sum(densities))) { 
+  for (i in seq(from=1, to=length(MatSelection), by=1)) {
     tkgrid(tklabel(batchwin, text=MatSelection[i]), tklabel(batchwin, text=as.character(round(100*boundsVol[i], digits=accuracy))), tklabel(batchwin, text=as.character(round(100*boundsMass[i], digits=accuracy))), tklabel(batchwin,text=as.character(round(densities[i], digits=4))), tklabel(batchwin, text=as.character(round(ssa[i], digits=4))), tklabel(batchwin, text=as.character(round(prices[i], digits=2))), pady=tclvalue(ygap), padx=10, columnspan=6)
 }
+  } else {
+  for (i in seq(from=1, to=length(MatSelection), by=1)) {#wenn nur in Vol%, dann fiktive Ma% nicht anzeigen
+    tkgrid(tklabel(batchwin, text=MatSelection[i]), tklabel(batchwin, text=as.character(round(100*boundsVol[i], digits=accuracy))), tklabel(batchwin, text="NA"), tklabel(batchwin,text=as.character(round(densities[i], digits=4))), tklabel(batchwin, text=as.character(round(ssa[i], digits=4))), tklabel(batchwin, text=as.character(round(prices[i], digits=2))), pady=tclvalue(ygap), padx=10, columnspan=6)
+}
+  }
+
+
 
 tkgrid(ttkseparator(batchwin), ttkseparator(batchwin), ttkseparator(batchwin), ttkseparator(batchwin), ttkseparator(batchwin), ttkseparator(batchwin), columnspan=6, pady=tclvalue(ygap), padx=10, sticky="we")
 
-tkgrid(tklabel(batchwin, text="Batch:"), tklabel(batchwin, text=as.character(round(100*sum(boundsVol), digits=accuracy))), tklabel(batchwin, text=as.character(round(100*sum(boundsMass), digits=accuracy))), tklabel(batchwin, text=as.character(round(Den, digits=4))), tklabel(batchwin, text=as.character(round(Sssa, digits=4))), tklabel(batchwin, text=as.character(round(price, digits=2))), pady=tclvalue(ygap), padx=10, columnspan=6)
+
+if(!is.na(sum(densities))) { 
+  tkgrid(tklabel(batchwin, text="Batch:"), tklabel(batchwin, text=as.character(round(100*sum(boundsVol), digits=accuracy))), tklabel(batchwin, text=as.character(round(100*sum(boundsMass), digits=accuracy))), tklabel(batchwin, text=as.character(round(Den, digits=4))), tklabel(batchwin, text=as.character(round(Sssa, digits=4))), tklabel(batchwin, text=as.character(round(price, digits=2))), pady=tclvalue(ygap), padx=10, columnspan=6)
+  } else {
+  tkgrid(tklabel(batchwin, text="Batch:"), tklabel(batchwin, text=as.character(round(100*sum(boundsVol), digits=accuracy))), tklabel(batchwin, text="NA"), tklabel(batchwin, text=as.character(round(Den, digits=4))), tklabel(batchwin, text=as.character(round(Sssa, digits=4))), tklabel(batchwin, text=as.character(round(price, digits=2))), pady=tclvalue(ygap), padx=10, columnspan=6)
+  }
+
+
 
 tkgrid(tklabel(batchwin, font=tkfont.create(size=5), text=""),pady=tclvalue(ygap), padx=10, columnspan=6)
 
