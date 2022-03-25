@@ -32,7 +32,7 @@ if(!require("tcltk")) install.packages("tcltk")
 #sizeverify <- file.size(file="verify.R")
 #sizeapp <- sizeinput+sizedesign+sizeft+sizeverify
 
-version = "1.3"
+version = "1.4"
 
 errormsgopt <- "The optimization went wrong. This typically can be solved by better\nstarting values. You may try to set or change some bounds or bound values.\nFor more complex models it is also possible, that more than one solution\nof the optimization exists. Nevertheless, also then adjusting the bounds\nmight solve the problem. Otherwise, it is possible that the defined batch\n(e.g. a strongly monomdal batch) cannot be fitted by the selected model.\nYou may check your input data from the database as well as the model\nformulas (cf. Documentation)."
 
@@ -143,17 +143,17 @@ vals <- varEntryDialog(vars=c('stdpsinmin','stdpsinmax'), labels=c('Minimum dist
 
 if (is.na(stdmpsidmin)) { stdmpsidmin <- "" }
 
-vals <- varEntryDialog(vars=c('stdmpsidmin','stdmpsinmin','stdmpsinmax'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),'Minimum distribution modulus n(min):','Maximum distribution modulus n(max):'), title="Standard values for the Modified Psi model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose standard distribution moduli and a minimum\nparticle size. Literature values (0.1 and 0.5, respectively) are set for the\ndistribution moduli if you leave the fields empty. For the minimum particle\nsize it is replaced later-on by the smallest particle size listed\nin the database or recipe. The distribution moduli depend on the\napplication: Check the Methodology Documentation\nfor further and citation information.",preset=c(stdmpsidmin,stdmpsinmin,stdmpsinmax))
+vals <- varEntryDialog(vars=c('stdmpsidmin','stdmpsinmin','stdmpsinmax'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),'Minimum distribution modulus n(min):','Maximum distribution modulus n(max):'), title="Standard values for the Modified Psi model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose standard distribution moduli and a minimum\nparticle size. Literature values (0.2716 and 0.295, respectively) are set for the\ndistribution moduli if you leave the fields empty. For the minimum particle\nsize it is replaced later-on by the smallest particle size listed\nin the database or recipe. The distribution moduli depend on the\napplication: Check the Methodology Documentation\nfor further and citation information.",preset=c(stdmpsidmin,stdmpsinmin,stdmpsinmax))
     if(!is.null(vals)) { 
     
      stdmpsidmin <<- as.numeric(vals[1])
      #if (is.na(stdmpsidmin)) {stdmpsidmin <<- 0.0} 
      
      stdmpsinmin <<- as.numeric(vals[2])
-     if (is.na(stdmpsinmin)) {stdmpsinmin <<- 0.1} 
+     if (is.na(stdmpsinmin)) {stdmpsinmin <<- 0.2716} 
      
      stdmpsinmax <<- as.numeric(vals[3])
-     if (is.na(stdmpsinmax)) {stdmpsinmax <<- 0.5} 
+     if (is.na(stdmpsinmax)) {stdmpsinmax <<- 0.295} 
      
      }
         
@@ -186,7 +186,7 @@ vals <- varEntryDialog(vars=c('stdkawadgap','stdkawanand','stdkawanfur'), labels
 
 if (is.na(stdmkawadmin)) { stdmkawadmin <- "" }
 
-vals <- varEntryDialog(vars=c('stdmkawadmin','stdmkawadgap','stdmkawanand','stdmkawanfur'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),paste('Gap particle size d(min) in ',tclvalue(dunit),':',sep=""),'Distribution modulus (Andreasen-part):','Distribution modulus (Furnas-part):'), title="Standard values for the Modified Kawamura model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose standard distribution moduli and a minimum\nand gap particle size. Literature values (0.08, 0.45 and 35.1 um, respectively) are set\nfor the distribution moduli and for the gap particle size if you leave the fields empty. For\nthe minimum particle size it is replaced later-on by the smallest\nparticle size listed in the database or recipe. The parameters depend\non the application: Check the Methodology Documentation for further\nand citation information.",preset=c(stdmkawadmin,stdmkawadgap,stdmkawanand,stdmkawanfur))
+vals <- varEntryDialog(vars=c('stdmkawadmin','stdmkawadgap','stdmkawanand','stdmkawanfur'), labels=c(paste('Minimum particle size d(min) in ',tclvalue(dunit),':',sep=""),paste('Gap particle size d(min) in ',tclvalue(dunit),':',sep=""),'Distribution modulus (Andreasen-part):','Distribution modulus (Furnas-part):'), title="Standard values for the Modified Kawamura model",prompt="The standard maximum particle size is calculated from the chosen\nmaterials. You may choose standard distribution moduli and a minimum\nand gap particle size. Literature values (0.27, 0.75 and 200 um, respectively) are set\nfor the distribution moduli and for the gap particle size if you leave the fields empty. For\nthe minimum particle size it is replaced later-on by the smallest\nparticle size listed in the database or recipe. The parameters depend\non the application: Check the Methodology Documentation for further\nand citation information.",preset=c(stdmkawadmin,stdmkawadgap,stdmkawanand,stdmkawanfur))
     if(!is.null(vals)) { 
     
      stdmkawadmin <<- as.numeric(vals[1])
@@ -195,18 +195,18 @@ vals <- varEntryDialog(vars=c('stdmkawadmin','stdmkawadgap','stdmkawanand','stdm
      stdmkawadgap <<- as.numeric(vals[2])
      if (is.na(stdmkawadgap)) {
      
-     if (tclvalue(dunit) == 'nm') { stdmkawadgap <<- 35100 
-     } else if (tclvalue(dunit) == 'um') { stdmkawadgap <<- 35.1 
-     } else if (tclvalue(dunit) == 'mm') { stdmkawadgap <<- 0.0351
-     } else { stdmkawadgap <<- 0.00351 }
+     if (tclvalue(dunit) == 'nm') { stdmkawadgap <<- 200000 
+     } else if (tclvalue(dunit) == 'um') { stdmkawadgap <<- 200 
+     } else if (tclvalue(dunit) == 'mm') { stdmkawadgap <<- 0.2
+     } else { stdmkawadgap <<- 0.02 }
      
      } 
      
      stdmkawanand <<- as.numeric(vals[3])
-     if (is.na(stdmkawanand)) {stdmkawanand <<- 0.08} 
+     if (is.na(stdmkawanand)) {stdmkawanand <<- 0.27} 
      
      stdmkawanfur <<- as.numeric(vals[4])
-     if (is.na(stdmkawanfur)) {stdmkawanfur <<- 0.45} 
+     if (is.na(stdmkawanfur)) {stdmkawanfur <<- 0.75} 
      
      }
         

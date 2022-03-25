@@ -226,7 +226,7 @@ createdb <- function(dbfile) {
   tkadd(QuMenu, "command", label = "Database path and name selection", command = function() tclvalue(db)<-2)
   tkadd(QuMenu, "command", label = "Main Menu", command = function() tclvalue(db)<-1)
   
-  tkgrid(tklabel(windb, bg=hintergrund, text="How to add the material's\nparticle size data?"), pady=10, padx=10, columnspan=2)
+  tkgrid(tklabel(windb, bg=hintergrund, text="How to add the material's particle\n size data?"), pady=10, padx=10, columnspan=2)
   
   rb1 <- tkradiobutton(windb)
   rb2 <- tkradiobutton(windb)
@@ -240,10 +240,10 @@ createdb <- function(dbfile) {
   tkconfigure(rb3,variable=rbValue,value=3)
   tkconfigure(rb4,variable=rbValue,value=4)
   
-  tkgrid(tklabel(windb,text="Retention Density-curve"), rb1, pady=10, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Passthrough Density-curve"), rb2, pady=10, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Passthrough Sum-curve (CPFT)"), rb3, pady=10, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Retention sum-curve"), rb4, pady=5, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Relative retention frequency curve"), rb1, pady=10, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Relative passthrough frequency curve"), rb2, pady=10, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Cumulative passthrough curve (CPFT)"), rb3, pady=10, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Cumulative retention curve"), rb4, pady=5, padx=10, columnspan=2)
   
   tkgrid(tkbutton(windb, text='Input\nmanually', bg=knoepfe, command=function() tclvalue(db)<-4), tkbutton(windb, text='Import\nfrom CSV', bg=knoepfe, command=function() tclvalue(db)<-5), pady=10, padx=10, columnspan=2)
   
@@ -266,7 +266,7 @@ createdb <- function(dbfile) {
   tkdestroy(windb)
   
   message("  Chosen action (1 Main Menu, 2 Database selection, 3 Component sizes definition, 4 Input first material, 5 Import from CSV, 6 Import from database): ",var2)
-  message("  Chosen particle size distribution type (1 Retentin-Density, 2 passthrough-Density, 3 Passthrough-Sum, 4 Retention-Sum): ",typadd,"\n")
+  message("  Chosen particle size distribution type (1 Relative retention frequency, 2 Relative passthrough frequency, 3 Cumulative passthrough, 4 Cumulative retention): ",typadd,"\n")
   
   if (var2 < 4) {
     appdb <- var2
@@ -313,19 +313,19 @@ message("BEGIN add first material function\n")
 #while (TRUE) { #braucht man hier nciht mehr; geht wenn dann eh immer zu vorigem dialog zurueck. und nachdem s geschafft ist, geht s zum hauptmenu.
 
 if (typadd == 1) {
-addtitle <- "Retention density-curve"
+addtitle <- "Relative retention frequency curve"
 addtext <- "Retention on sole sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 0%!):"
 } else if (typadd == 2) {
-addtitle <- "Passthrough density-curve"
+addtitle <- "Relative passthrough frequency curve"
 addtext <- "Pass through sole sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 0%!):"
 } else if (typadd == 3) {
-addtitle <- "Passthrough sum-curve (CPFT)"
+addtitle <- "Cumulative passthrough curve (CPFT)"
 addtext <- "Cumulative pass through (CPFT) sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 100%):"
 } else {
-addtitle <- "Retention sum-curve"
+addtitle <- "Cumulative retention curve"
 addtext <- "Cumulative retention on sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 100% to 0%):"
 }
@@ -1136,7 +1136,7 @@ addmaterial <- function(dbfile) {
   #QuMenu <- tkmenu(Menu, tearoff = FALSE)
   tkadd(Menu, "command", label = "Back to Main Menu", command = function() tclvalue(db)<-1)
   
-  tkgrid(tklabel(windb, bg=hintergrund, text="How to add the material's\nparticle size data?"), pady=10, padx=10, columnspan=2)
+  tkgrid(tklabel(windb, bg=hintergrund, text="How to add the material's particle\n size data?"), pady=10, padx=10, columnspan=2)
   
   rb1 <- tkradiobutton(windb)
   rb2 <- tkradiobutton(windb)
@@ -1150,10 +1150,10 @@ addmaterial <- function(dbfile) {
   tkconfigure(rb3,variable=rbValue,value=3)
   tkconfigure(rb4,variable=rbValue,value=4)
   
-  tkgrid(tklabel(windb,text="Retention Density-curve"), rb1, pady=10, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Passthrough Density-curve"), rb2, pady=10, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Passthrough Sum-curve (CPFT)"), rb3, pady=5, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Retention sum-curve"), rb4, pady=5, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Relative retention frequency curve"), rb1, pady=10, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Relative passthrough frequency curve"), rb2, pady=10, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Cumulative passthrough curve (CPFT)"), rb3, pady=5, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Cumulative retention curve"), rb4, pady=5, padx=10, columnspan=2)
   
   #OLD: (vor Leoben)
   #tkgrid(tkbutton(windb, text='Input\nmanually', bg=knoepfe, command=function() tclvalue(db)<-2), tkbutton(windb, text='Import\nfrom CSV', bg=knoepfe, command=function() tclvalue(db)<-3), pady=10, padx=10, columnspan=3)
@@ -1178,7 +1178,7 @@ addmaterial <- function(dbfile) {
   tkdestroy(windb)
   
     message("  Chosen action (1 Main Menu, 2 Input material, 3 Import from CSV, 4 Import from database): ",var)
-  message("  Chosen particle size distribution type (1 Retentin-Density, 2 passthrough-Density, 3 Passthrough-Sum, 4 Retention-Sum): ",typadd,"\n")
+  message("  Chosen particle size distribution type (1 Relative retention frequency, 2 Relative passthrough frequency, 3 Cumulative passthrough, 4 Cumulative retention): ",typadd,"\n")
   
   if (var < 2) {
     #appdb <- var
@@ -1191,19 +1191,19 @@ addmaterial <- function(dbfile) {
   
   
 if (typadd == 1) {
-addtitle <- "Retention density-curve"
+addtitle <- "Relative retention frequency curve"
 addtext <- "Retention on sole sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 0%!):"
 } else if (typadd == 2) {
-addtitle <- "Passthrough density-curve"
+addtitle <- "Relative passthrough frequency curve"
 addtext <- "Pass through sole sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 0%!):"
 } else if (typadd == 3) {
-addtitle <- "Passthrough sum-curve (CPFT)"
+addtitle <- "Cumulative passthrough curve (CPFT)"
 addtext <- "Cumulative pass through (CPFT) sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 100%):"
 } else {
-addtitle <- "Retention sum-curve"
+addtitle <- "Cumulative retention curve"
 addtext <- "Cumulative retention on sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 100% to 0%):"
 }
@@ -2283,10 +2283,10 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
   tkconfigure(rb3,variable=rbValue,value=3)
   tkconfigure(rb4,variable=rbValue,value=4)
   
-  tkgrid(tklabel(windb,text="Retention Density-curve"), rb1, pady=1, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Passthrough Density-curve"), rb2, pady=1, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Passthrough Sum-curve (CPFT)"), rb3, pady=1, padx=10, columnspan=2)
-  tkgrid(tklabel(windb,text="Retention sum-curve"), rb4, pady=1, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Relative retention frequency curve"), rb1, pady=1, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Relative passthrough frequency curve"), rb2, pady=1, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Cumulative passthrough curve (CPFT)"), rb3, pady=1, padx=10, columnspan=2)
+  tkgrid(tklabel(windb,text="Cumulative retention curve"), rb4, pady=1, padx=10, columnspan=2)
   
   tkgrid(tkbutton(windb, text='View/edit manually', bg=knoepfe, command=function() tclvalue(db)<-5), tkbutton(windb, text='Overwrite by CSV-import', bg=knoepfe, command=function() tclvalue(db)<-6), pady=5, padx=10, columnspan=2)
   
@@ -2305,7 +2305,7 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
   tkdestroy(windb)
   
   message("  Chosen action (1 Main menu, 2 Material selection, 3 Save as model, 4 Edit info, 5 View/edit particle size data, 6 Import particle size data): ",var)
-  message("  Chosen particle size data type (1 Retention-density, 2 Passthrough-density, 3 Passthrough-Sum, 4 Retention-Sum): ",typadd,"\n")
+  message("  Chosen particle size data type (1 Relative retention frequency, 2 Relative passthrough frequency, 3 Cumulative passthrough, 4 Cumulative retention): ",typadd,"\n")
   
   if (var < 3) {
     break
@@ -2528,13 +2528,13 @@ write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype)
   VolMatMod <- vector(length=dnum)    
   
   if (typadd == 1) {
-addtitle <- "Retention density-curve"
+addtitle <- "Relative retention frequency curve"
 addtext <- "Retention on sole sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 0%!):"
 
 VolMatMod <- VolMat
 } else if (typadd == 2) {
-addtitle <- "Passthrough density-curve"
+addtitle <- "Relative passthrough frequency curve"
 addtext <- "Pass through sole sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 0%!):"
 
@@ -2545,7 +2545,7 @@ VolMatMod[1] <- 0
 
 
 } else if (typadd == 3) {
-addtitle <- "Passthrough sum-curve (CPFT)"
+addtitle <- "Cumulative passthrough curve (CPFT)"
 addtext <- "Cumulative pass through (CPFT) sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 0% to 100%):"
 
@@ -2556,7 +2556,7 @@ VolMatMod[1] <- 0
 
 
 } else {
-addtitle <- "Retention sum-curve"
+addtitle <- "Cumulative retention curve"
 addtext <- "Cumulative retention on sieve/component "
 addpromt <- "Input the particle size distribution data (Has to run from 100% to 0%):"
 
