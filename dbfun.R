@@ -1004,7 +1004,14 @@ newmatdb <- newmatdb[,2, drop=F]
 #print(newmatdb)
 
 #save dataframe with new first line (=col.names)
+if (tclvalue(csvtype) == ";") {
+
 write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
+} else {
+
+write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier,",id,sep=""), row.names=col1, quote=F)
+
+}
 
 message("  New database created with first material.")
 
@@ -1920,7 +1927,16 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #print(savematdb)
 
 #save dataframe with new first line (=col.names)
+
+if (tclvalue(csvtype) == ";") {
+
 write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",id,sep=""),MatList), quote=F)
+
+} else {
+write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",id,sep=""),MatList), quote=F)
+
+}
+
   message("  Material added to database.")
   
   addmore <- tkmessageBox(title = "Material added", message="Material was added to the database. Do you wish to add more materials to this database now?", icon = "info", type = "yesno")
@@ -2038,11 +2054,26 @@ prepDB <- prepDB[,colnames(prepDB)[2:length(colnames(prepDB))], drop=F]
 
 if (length(MatDB) == 1) {
 
+if (tclvalue(csvtype) == ";") {
+
 write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep="")), quote=F)
 
 } else {
 
+write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",MatDB[1],sep="")), quote=F)
+
+}
+
+} else {
+
+if (tclvalue(csvtype) == ";") {
+
 write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
+
+} else {
+
+write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
+}
 }
 message("  Materials were deleted from database.")
   
@@ -2408,8 +2439,16 @@ dbmat <- read.csv2(file=dbfile,header=TRUE,check.names=FALSE,dec=tclvalue(decpoi
       
       newmatdb <- data.frame(cbind(col1,col2), row.names=1:length(col1))
       newmatdb <- newmatdb[,2, drop=F]
+      
+      if (tclvalue(csvtype) == ";") {
 
-      write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
+write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
+
+} else {
+
+      write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier,",id,sep=""), row.names=col1, quote=F)
+      
+      }
       
       #print(test2[1])
       
@@ -2475,7 +2514,7 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #print(savematdb)
 
     
-    #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
+    #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier",tclvalue(csvtype),MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
     
     
     
@@ -2499,15 +2538,32 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #print(savematdb)
 
 #save dataframe with new first line (=col.names)
-#write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",id,sep=""),MatDB), quote=F)
+#write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier",tclvalue(csvtype),id,sep=""),MatDB), quote=F)
 
 if (length(MatDB) == 1) {
+
+if (tclvalue(csvtype) == ";") {
 
 write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),id), quote=F)
 
 } else {
 
+write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",MatDB[1],sep=""),id), quote=F)
+
+}
+
+} else {
+
+if (tclvalue(csvtype) == ";") {
+
 write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)],id), quote=F)
+
+} else {
+
+write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",MatDB[1],sep=""),MatDB[2:length(MatDB)],id), quote=F)
+
+}
+
 }
 
 
@@ -2956,8 +3012,16 @@ message("  Update d(CPFT)? Decision: ",updateD)
       
       newmatdb <- data.frame(cbind(col1,col2), row.names=1:length(col1))
       newmatdb <- newmatdb[,2, drop=F]
+      
+      if (tclvalue(csvtype) == ";") {
 
-      write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
+write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
+
+} else {
+
+      write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier,",id,sep=""), row.names=col1, quote=F)
+      
+      }
       
       #print(test2[1])
       
@@ -3022,7 +3086,7 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #print(savematdb)
 
     
-    #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
+    #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier",tclvalue(csvtype),MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
     
     
     
@@ -3046,15 +3110,31 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #print(savematdb)
 
 #save dataframe with new first line (=col.names)
-#write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",id,sep=""),MatDB), quote=F)
+#write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier",tclvalue(csvtype),id,sep=""),MatDB), quote=F)
 
 if (length(MatDB) == 1) {
+
+if (tclvalue(csvtype) == ";") {
 
 write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),id), quote=F)
 
 } else {
 
+write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",MatDB[1],sep=""),id), quote=F)
+
+}
+
+} else {
+
+if (tclvalue(csvtype) == ";") {
+
 write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)],id), quote=F)
+
+} else {
+
+write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",MatDB[1],sep=""),MatDB[2:length(MatDB)],id), quote=F)
+
+}
 }
 
 
@@ -3355,8 +3435,16 @@ message("  Update d(CPFT)? Decision: ",updateD)
       
       newmatdb <- data.frame(cbind(col1,col2), row.names=1:length(col1))
       newmatdb <- newmatdb[,2, drop=F]
+      
+      if (tclvalue(csvtype) == ";") {
 
-      write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
+write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
+
+} else {
+
+      write.table(newmatdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier,",id,sep=""), row.names=col1, quote=F)
+      
+      }
       
       message("  Material edited by updating database.")
     
@@ -3415,7 +3503,7 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #print(savematdb)
 
     
-    #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
+    #write.table(prepDB,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier",tclvalue(csvtype),MatDB[1],sep=""),MatDB[2:length(MatDB)]), quote=F)
     
     
     
@@ -3439,15 +3527,31 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #print(savematdb)
 
 #save dataframe with new first line (=col.names)
-#write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",id,sep=""),MatDB), quote=F)
+#write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier",tclvalue(csvtype),id,sep=""),MatDB), quote=F)
 
 if (length(MatDB) == 1) {
+
+if (tclvalue(csvtype) == ";") {
 
 write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),id), quote=F)
 
 } else {
 
+write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",MatDB[1],sep=""),id), quote=F)
+
+}
+
+} else {
+
+if (tclvalue(csvtype) == ";") {
+
 write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",MatDB[1],sep=""),MatDB[2:length(MatDB)],id), quote=F)
+
+} else {
+
+write.table(savematdb,file=dbfile, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",MatDB[1],sep=""),MatDB[2:length(MatDB)],id), quote=F)
+
+}
 }
 
 

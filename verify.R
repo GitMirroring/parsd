@@ -893,7 +893,15 @@ savematdb <- savematdb[,colnames(savematdb)[2:length(colnames(savematdb))], drop
 #print(savematdb)
 
 #save dataframe with new first line (=col.names)
+
+if (tclvalue(csvtype) == ";") {
+
 write.table(savematdb,file=dbsave, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier;",id,sep=""),dbsaveMatList), quote=F)
+} else {
+
+write.table(savematdb,file=dbsave, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", row.names=col1, col.names=c(paste("Identifier,",id,sep=""),dbsaveMatList), quote=F)
+
+}
 
 message("  Saved material as raw material in database: ",dbsave)
 
@@ -998,7 +1006,14 @@ newmatdb <- newmatdb[,2, drop=F]
 #print(newmatdb)
 
 #save dataframe with new first line (=col.names)
+if (tclvalue(csvtype) == ";") {
+
 write.table(newmatdb,file=FileNewMat, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier;",id,sep=""), row.names=col1, quote=F)
+
+} else {
+
+write.table(newmatdb,file=FileNewMat, dec=tclvalue(decpoint), sep=tclvalue(csvtype), na="", col.names=paste("Identifier,",id,sep=""), row.names=col1, quote=F)
+}
 
 message("  Saved material as raw material in new material file: ",FileNewMat)
 

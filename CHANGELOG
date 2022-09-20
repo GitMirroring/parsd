@@ -14,6 +14,12 @@ See the GNU General Public License for more details. You should have received a 
 
 RELEASE NOTES
 
+Released version 1.4
+20 Sep 2022
+
+  Fixed issues:
+    - Saving of CSV files with cell separator "comma" works now correctly.
+
 Released version 1.3
 06 Apr 2022
 
